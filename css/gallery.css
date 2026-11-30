@@ -1,0 +1,197 @@
+/* gallery.css – Lightbox und Projekt-Details.
+   Nutzt nur die Design-Tokens (--bg, --ink, --accent …), passt sich so an jedes der vier Designs an. */
+
+html.modal-open { overflow: hidden; }
+
+/* Klickbare Bilder */
+img.zoomable { cursor: zoom-in; }
+img.zoomable:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Lightbox ---------- */
+dialog.lb {
+  position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: rgba(8, 10, 12, .94); color: #f2f2f2; overscroll-behavior: contain;
+}
+dialog.lb::backdrop { background: transparent; }
+/* Bewusst ohne Einblend-Animation: eine hängende Animation darf die Bildansicht nie unsichtbar lassen */
+dialog.lb[open] { display: block; }
+.lb-fig {
+  margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 64px 88px 56px;
+}
+.lb-img {
+  display: block; max-width: 100%; max-height: calc(100dvh - 150px); width: auto; height: auto;
+  object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); user-select: none; -webkit-user-drag: none; touch-action: pan-y;
+}
+.lb-cap { font: 15px/1.4 var(--f-body); color: #e6e6e6; text-align: center; max-width: 70ch; }
+.lb-count { position: absolute; top: 20px; left: 24px; font: 600 13px var(--f-body); letter-spacing: .06em; color: #cfcfcf; }
+.lb-btn, .lb-close {
+  position: absolute; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .1); color: #fff;
+  font: 28px/1 var(--f-body); cursor: pointer; transition: background .15s, transform .15s;
+}
+.lb-btn:hover, .lb-close:hover { background: rgba(255, 255, 255, .24); }
+.lb-btn:active, .lb-close:active { transform: scale(.94); }
+.lb-btn:focus-visible, .lb-close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lb-prev { left: 20px; top: 50%; translate: 0 -50%; }
+.lb-next { right: 20px; top: 50%; translate: 0 -50%; }
+.lb-close { top: 12px; right: 16px; width: 46px; height: 46px; font-size: 20px; }
+.lb-btn[hidden] { display: none; }
+@media (max-width: 700px) {
+  .lb-fig { padding: 64px 12px 96px; }
+  .lb-img { max-height: calc(100dvh - 210px); }
+  .lb-prev, .lb-next { top: auto; bottom: 20px; translate: none; }
+  .lb-prev { left: calc(50% - 64px); }
+  .lb-next { right: calc(50% - 64px); }
+}
+
+/* ---------- Karten der Praxisprojekte: klickbar ---------- */
+.card[data-project] { cursor: pointer; }
+.card-more {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 600 14px var(--f-body); color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+}
+.card-more:hover { text-decoration-thickness: 2px; }
+.card-more:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Projekt-Details ---------- */
+dialog.pd {
+  width: min(940px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5);
+}
+dialog.pd[open] { animation: pd-in .22s cubic-bezier(.2, .8, .2, 1); }
+/* Nur Bewegung, keine Deckkraft: bleibt die Animation hängen, ist der Dialog trotzdem lesbar */
+@keyframes pd-in { from { transform: translateY(14px); } to { transform: none; } }
+dialog.pd::backdrop { background: rgba(10, 12, 14, .6); backdrop-filter: blur(3px); }
+.pd-close {
+  position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 18px; cursor: pointer;
+}
+.pd-close:hover { border-color: var(--ink); }
+.pd-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pd-inner { padding: 36px clamp(20px, 5vw, 56px) 48px; }
+.pd .kicker { margin-bottom: 10px; padding-right: 48px; }
+.pd h3 { font-family: var(--f-display); font-size: clamp(28px, 4.2vw, 46px); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 16px; padding-right: 40px; }
+.pd h4 { font-family: var(--f-display); font-size: 21px; margin: 36px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pd p { margin: 0 0 12px; max-width: 68ch; text-wrap: pretty; }
+.pd-lead { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.45; color: var(--ink); }
+.pd-note { font-size: 14px; color: var(--muted); }
+
+.pd-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 24px; margin: 24px 0 8px; }
+.pd-facts dt { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pd-facts dd { margin: 2px 0 0; font-size: 15px; }
+
+.pd-steps { margin: 0; padding: 0; list-style: none; counter-reset: pd; display: grid; gap: 12px; }
+.pd-steps li { counter-increment: pd; position: relative; padding-left: 44px; max-width: 72ch; }
+.pd-steps li::before {
+  content: counter(pd); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 14px var(--f-body); background: var(--accent); color: var(--bg);
+}
+.pd-steps-short li { padding-top: 3px; }
+.pd-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+.pd-list li::marker { color: var(--accent); }
+
+.pd-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 26px 0 6px; }
+.pd-gallery figure { margin: 0; }
+.pd-gallery img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
+  border: 1px solid var(--line); border-radius: calc(var(--radius) / 2); background: #fff; transition: transform .2s, box-shadow .2s;
+}
+.pd-gallery img:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .45); }
+.pd-gallery figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+
+.pd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 6px 0 12px; }
+.pd-stats > div { border-top: 3px solid var(--accent); padding-top: 10px; font-size: 14px; color: var(--muted); }
+.pd-stats b { display: block; font: 800 clamp(34px, 4.6vw, 48px)/1 var(--f-display); color: var(--ink); letter-spacing: -.02em; margin-bottom: 6px; }
+
+.pd-day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pd-day > div { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) / 2); padding: 16px; }
+.pd-day .t { display: block; font: 600 13px var(--f-body); color: var(--accent); letter-spacing: .04em; }
+.pd-day b { display: block; font: 700 20px var(--f-display); margin: 4px 0 6px; }
+.pd-day p { font-size: 15px; margin: 0; }
+@media (max-width: 700px) {
+  .pd-day { grid-template-columns: 1fr; }
+  dialog.pd { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.pd[open] { animation: none; }
+  .pd-gallery img, .lb-btn, .lb-close { transition: none; }
+}
+
+/* ---------- Skills als Links zum passenden Projekt ---------- */
+.chips-links li { position: relative; transition: border-color .15s, color .15s, background-color .15s; }
+.chips-links a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+.chips-links a::before { content: ""; position: absolute; inset: 0; } /* ganze Chip-Fläche klickbar */
+.chips-links li:hover, .chips-links li:focus-within { border-color: var(--accent); color: var(--accent); }
+.chips-links a:hover, .chips-links a:focus-visible { text-decoration: underline; }
+.chips-links a:focus-visible { outline: none; }
+.chips-links li:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips-hint { margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Ziel eines Skill-Links kurz markieren */
+.jump { scroll-margin-top: 24px; }
+.is-flash { animation: jump-flash 1.8s ease-out .3s both; }
+@keyframes jump-flash {
+  0%, 35% { outline: 3px solid var(--accent-2); outline-offset: 6px; }
+  100% { outline: 3px solid transparent; outline-offset: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes jump-flash { 0%, 70% { outline: 3px solid var(--accent-2); outline-offset: 6px; } 100% { outline: 3px solid transparent; outline-offset: 6px; } }
+}
+
+/* ---------- Beispiel-Dashboard (Waltec, erfundene Zahlen) ---------- */
+.wd { margin: 18px 0 6px; padding: 14px; display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) / 2); }
+.wd-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font: 600 14px var(--f-body); }
+.wd-tag { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border: 1px dashed var(--muted); border-radius: 99px; color: var(--muted); }
+.wd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.wd-kpis > div, .wd-panel { background: var(--bg); border: 1px solid var(--line); border-radius: calc(var(--radius) / 3); padding: 12px 14px; }
+.wd-kpis span { display: block; font-size: 12px; color: var(--muted); }
+.wd-kpis b { display: block; margin-top: 4px; font: 700 26px/1.1 var(--f-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.wd-kpis small { font-size: 14px; font-weight: 600; color: var(--muted); }
+.wd-kpis .is-warn { border-left: 3px solid var(--accent-2); }
+.wd-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; }
+.wd h5 { margin: 0 0 10px; font: 600 13px var(--f-body); color: var(--ink); }
+.wd-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 8px 0 0 !important; font-size: 12px; color: var(--muted); }
+.wd-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; }
+.wd-legend i:first-child { margin-left: 0; }
+
+.wd-matrix { width: 100%; border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; }
+.wd-matrix th { font: 600 12px var(--f-body); color: var(--muted); padding: 2px 4px; }
+.wd-matrix td {
+  text-align: center; padding: 12px 4px; border-radius: 4px; font: 600 15px var(--f-body); color: var(--ink);
+  background: color-mix(in srgb, var(--accent) calc(var(--v) * 85% + 8%), var(--bg));
+}
+/* Dunkle Zellen bekommen helle Schrift */
+.wd-matrix td[style*="--v:1"], .wd-matrix td[style*="--v:.6"] { color: var(--bg); }
+
+.wd-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.wd-grid line { stroke: var(--line); stroke-width: 1; }
+.wd-base { stroke: var(--muted); stroke-width: 1; }
+.wd-ax text, .wd-mon text { font: 10px var(--f-body); fill: var(--muted); }
+.wd-ax text { text-anchor: end; }
+.wd-mon text { text-anchor: middle; }
+.wd-ist rect { fill: var(--accent); }
+.k-ist { background: var(--accent); }
+.wd-prog rect { fill: color-mix(in srgb, var(--accent) 30%, var(--bg)); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.k-prog { background: color-mix(in srgb, var(--accent) 30%, var(--bg)); border: 1.5px dashed var(--accent); }
+.wd-chart rect:hover { opacity: .75; }
+.wd-rop { stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 6 4; }
+.wd-legend i.k-rop { height: 0; border-top: 2px dashed var(--accent-2); border-radius: 0; }
+
+.wd-scroll { overflow-x: auto; }
+.wd-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.wd-table th { text-align: left; font: 600 11px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 8px 6px; border-bottom: 1px solid var(--line); }
+.wd-table th.n { text-align: right; }
+.wd-table td { padding: 8px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.wd-table tr:last-child td { border-bottom: 0; }
+.wd-table td small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.wd-table td.n { text-align: right; }
+.wd-st { white-space: nowrap; font-weight: 600; color: var(--muted); }
+.wd-st.is-order { color: var(--accent-2); }
+.wd-st.is-over { color: var(--ink); }
+@media (max-width: 700px) {
+  .wd { padding: 10px; }
+  .wd-row { grid-template-columns: 1fr; }
+}

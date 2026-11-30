@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Johannes Frisch</title>
+<meta name="description" content="Johannes Frisch – Wirtschaftsinformatik-Student, Performance-Marketing im E-Commerce, baut eigene Apps und Spiele.">
+<meta property="og:title" content="Johannes Frisch">
+<meta property="og:description" content="Marketing, Automatisierung und eigene Projekte – gerendert in ASCII.">
+<meta property="og:image" content="me.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090e'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%238ea2ff'%3EJF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/swiss.css">
+<link rel="stylesheet" href="css/riso.css">
+<link rel="stylesheet" href="css/mag.css">
+<link rel="stylesheet" href="css/topo.css">
+<!-- Design „Pipeline“ ist stillgelegt, die Dateien bleiben aber im Ordner:
+     css/flow.css, js/flow.js, js/flow-particles.js, js/flow-fx.js und vendor/ (GSAP, ScrollTrigger, Lenis).
+     Zum Wiederaktivieren: flow.css und die drei Skripte wieder einbinden, 'flow' hier im Skript, in js/main.js (DESIGNS)
+     und auf impressum.html/datenschutz.html erlauben und den Knopf „Pipeline“ in .switch zurücksetzen. -->
+<link rel="stylesheet" href="css/retro.css">
+<script>/* Design vor dem ersten Zeichnen setzen: ?design=swiss|riso|mag|topo|retro im Link hat Vorrang vor der gespeicherten Wahl */
+(function () {
+  var d = null;
+  try { d = new URLSearchParams(location.search).get('design'); } catch (e) {}
+  if (!d) { try { d = localStorage.getItem('jf-design'); } catch (e) {} }
+  if (d === 'swiss' || d === 'riso' || d === 'mag' || d === 'topo' || d === 'retro') document.documentElement.setAttribute('data-design', d);
+})();</script>
+</head>
+<body>
+<!-- Verlaufsumsetzungen für die ASCII-Szenen: Helligkeit → Druck- bzw. Palettenfarben je Design -->
+<svg class="fx-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fx-swiss" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".27 .9 .09 0 0  .27 .9 .09 0 0  .27 .9 .09 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues="0 0 1"/><feFuncG type="table" tableValues="0 0 1"/><feFuncB type="table" tableValues="0 0 1"/></feComponentTransfer>
+    </filter>
+    <filter id="fx-swiss-red" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".4 1.35 .14 0 0  .4 1.35 .14 0 0  .4 1.35 .14 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues="0 .89 .89 1"/><feFuncG type="table" tableValues="0 0 0 1"/><feFuncB type="table" tableValues="0 .06 .06 1"/></feComponentTransfer>
+    </filter>
+    <filter id="fx-swiss-red-lo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".3 1 .1 0 0  .3 1 .1 0 0  .3 1 .1 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues="0 0 .89 1"/><feFuncG type="table" tableValues="0 0 0 1"/><feFuncB type="table" tableValues="0 0 .06 1"/></feComponentTransfer>
+    </filter>
+    <filter id="fx-riso" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".27 .9 .09 0 0  .27 .9 .09 0 0  .27 .9 .09 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues="0 0 1 .957"/><feFuncG type="table" tableValues=".471 .471 .424 .937"/><feFuncB type="table" tableValues=".749 .749 .184 .902"/></feComponentTransfer>
+    </filter>
+    <filter id="fx-riso-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".33 1.12 .11 0 0  .33 1.12 .11 0 0  .33 1.12 .11 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues=".122 .122 1 1 .957"/><feFuncG type="table" tableValues=".165 .165 .424 .71 .937"/><feFuncB type="table" tableValues=".322 .322 .184 .067 .902"/></feComponentTransfer>
+    </filter>
+    <filter id="fx-mag" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".27 .9 .09 0 0  .27 .9 .09 0 0  .27 .9 .09 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues=".122 .122 .122 .659 .965"/><feFuncG type="table" tableValues=".29 .29 .29 .251 .945"/><feFuncB type="table" tableValues=".216 .216 .216 .122 .906"/></feComponentTransfer>
+    </filter>
+    <filter id="fx-mag-bright" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".4 1.35 .14 0 0  .4 1.35 .14 0 0  .4 1.35 .14 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues=".122 .122 .659 .965"/><feFuncG type="table" tableValues=".29 .29 .251 .945"/><feFuncB type="table" tableValues=".216 .216 .122 .906"/></feComponentTransfer>
+    </filter>
+    <filter id="fx-topo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".27 .9 .09 0 0  .27 .9 .09 0 0  .27 .9 .09 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues=".122 .122 .122 .725 .949"/><feFuncG type="table" tableValues=".239 .239 .239 .541 .933"/><feFuncB type="table" tableValues=".18 .18 .18 .353 .882"/></feComponentTransfer>
+    </filter>
+    <filter id="fx-topo-bright" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".4 1.35 .14 0 0  .4 1.35 .14 0 0  .4 1.35 .14 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues=".122 .122 .725 .949"/><feFuncG type="table" tableValues=".239 .239 .541 .933"/><feFuncB type="table" tableValues=".18 .18 .353 .882"/></feComponentTransfer>
+    </filter>
+    <!-- Pipeline: Nacht → Daten-Cyan → Signal-Lime -->
+    <filter id="fx-flow" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".3 1 .1 0 0  .3 1 .1 0 0  .3 1 .1 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues=".043 .06 .16 .31 .776"/><feFuncG type="table" tableValues=".055 .1 .36 .82 .957"/><feFuncB type="table" tableValues=".075 .17 .55 1 .196"/></feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="t-term">~/<b>johannes</b>.frisch</span><span class="t-name">Johannes <b>Frisch</b></span><span class="t-retro">Start</span></a>
+    <nav class="links" aria-label="Navigation">
+      <a href="#ueber"><span class="de">über mich</span><span class="en">about</span></a>
+      <a href="#projekte"><span class="de">projekte</span><span class="en">projects</span></a>
+      <a href="#werdegang"><span class="de">werdegang</span><span class="en">background</span></a>
+      <a href="#kontakt"><span class="de">kontakt</span><span class="en">contact</span></a>
+    </nav>
+    <div class="switch" role="group" aria-label="Wie soll die Seite gerendert werden? / How should this page render?">
+      <button type="button" data-design="term" aria-pressed="true"><span class="de">Zeichen</span><span class="en">Text</span></button>
+      <button type="button" data-design="mag" aria-pressed="false"><span class="de">Magazin</span><span class="en">Magazine</span></button>
+      <button type="button" data-design="topo" aria-pressed="false"><span class="de">Karte</span><span class="en">Map</span></button>
+      <button type="button" data-design="riso" aria-pressed="false"><span class="de">Druck</span><span class="en">Print</span></button>
+      <button type="button" data-design="swiss" aria-pressed="false"><span class="de">Klartext</span><span class="en">Plain</span></button>
+      <button type="button" data-design="retro" aria-pressed="false">Retro</button>
+    </div>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO: wer ich bin, in einem Satz ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="prompt">$ whoami <i>▸</i></div>
+        <h1>Johannes<br>Frisch<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="lead">
+          <span class="de">Ich studiere <em>Wirtschaftsinformatik</em>, mache <em>Performance-Marketing</em> im E-Commerce und baue nebenbei eigene <em>Apps und Spiele</em>.</span>
+          <span class="en">I study <em>business informatics</em>, run <em>performance marketing</em> in e-commerce and build my own <em>apps and games</em> on the side.</span>
+        </p>
+        <p class="seeking">
+          <span class="de">Offen für Werkstudentenjobs, Praktika und Projekte rund um Prozessautomatisierung, Softwareentwicklung und Innovation.</span>
+          <span class="en">Open to working-student jobs, internships and projects in process automation, software development and innovation.</span>
+        </p>
+        <div class="cta">
+          <a class="btn" href="#projekte"><span class="de">Projekte ansehen</span><span class="en">See projects</span> ↓</a>
+          <a class="btn ghost" href="#kontakt"><span class="de">Kontakt</span><span class="en">Get in touch</span></a>
+        </div>
+        <div class="facts">
+          <span><span class="de">22 Jahre</span><span class="en">22 years old</span></span>
+          <span><span class="de">Wirtschaftsinformatik 2.0 · HS Coburg</span><span class="en">Business Informatics 2.0 · Coburg UAS</span></span>
+          <span><span class="de">Werkstudent Marketing @ Eleo Zaun</span><span class="en">Working student, marketing @ Eleo Zaun</span></span>
+        </div>
+        <!-- Nur im Design "Pipeline": Kennzahlen, die hochzählen -->
+        <div class="only-flow fl-kpis">
+          <div class="fl-kpi"><b data-count="5">5</b><span><span class="de">Märkte, für die meine Pipeline Pins schreibt</span><span class="en">markets my pipeline writes pins for</span></span></div>
+          <div class="fl-kpi"><b data-count="7">7</b><span><span class="de">Stationen in der Pinterest-Pipeline</span><span class="en">stations in the Pinterest pipeline</span></span></div>
+          <div class="fl-kpi"><b data-count="1.7" data-dec="1">1,7</b><span><span class="de">Notenschnitt im Studium</span><span class="en">GPA (German scale, 1 = best)</span></span></div>
+          <div class="fl-kpi"><b data-count="2">2</b><span><span class="de">eigene Projekte in Arbeit</span><span class="en">projects of my own in progress</span></span></div>
+        </div>
+      </div>
+      <div class="portrait-col">
+        <div class="ascii-frame portrait" id="me-wrap">
+          <img id="me-img" src="me.webp" width="900" height="1200" alt="Porträt von Johannes Frisch">
+          <canvas id="me-canvas" aria-hidden="true"></canvas>
+          <button type="button" id="me-toggle" class="ascii-toggle" aria-pressed="true" hidden>
+            <span class="off"><span class="de">Foto zeigen</span><span class="en">Show photo</span></span>
+            <span class="on"><span class="t-term"><span class="de">ASCII zeigen</span><span class="en">Show ASCII</span></span><span class="t-riso"><span class="de">Druck zeigen</span><span class="en">Show print</span></span></span>
+          </button>
+        </div>
+        <div class="portrait-meta" aria-hidden="true">
+          <span><span class="t-term">me.webp → halftone</span><span class="t-riso">Riso-Raster · Blau + Orange</span></span>
+          <span class="hint-mouse"><span class="de">Maus drüber = Lupe</span><span class="en">hover = lens</span></span>
+          <span class="hint-touch"><span class="de">Button = Foto</span><span class="en">tap button = photo</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nur im Design "Pipeline": Laufband wie ein Börsen-Ticker, Tempo folgt dem Scrollen -->
+  <div class="only-flow fl-ticker" aria-hidden="true">
+    <div class="fl-ticker-track">
+      <span><i>▲</i> Google Ads · UK</span><span><i>▲</i> Pinterest · DE FR NL IT UK</span><span><i class="c">●</i> Python</span><span><i>▲</i> Gemini API</span><span><i class="c">●</i> Google Colab</span><span><i>▲</i> EU AI Act</span><span><i class="c">●</i> Canva</span><span><i class="c">●</i> WordPress</span><span><i>▲</i> OpenAI Ads</span><span><i class="c">●</i> Data Analytics</span><span><i>▲</i> GipfelPfad</span><span><i class="c">●</i> Flunkerdrache</span>
+    </div>
+  </div>
+
+  <!-- ============ 00 ÜBER MICH ============ -->
+  <section class="block" id="ueber">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cmt">// 00</span>
+        <h2><span class="de">Über mich</span><span class="en">About me</span></h2>
+      </div>
+      <div class="about">
+        <div class="about-text">
+          <p><span class="de">Ich verbinde Marketing, Daten, innovatives Denken und Technik und baue am liebsten Dinge, die man wirklich benutzen kann.</span><span class="en">I combine marketing, data, innovative thinking and tech, and I like building things people can actually use.</span></p>
+          <p><span class="de">Ich studiere Wirtschaftsinformatik an der Hochschule Coburg und verbinde im Studium Betriebswirtschaft mit IT-Lösungen. Parallel dazu arbeite ich als Werkstudent bei ELEO Zaun, wo ich den Google-Ads-Auftritt für den UK-Markt betreue und wiederkehrende Arbeitsabläufe automatisiere, um manuelle Klickarbeit zu reduzieren.</span><span class="en">I study business informatics at Coburg University of Applied Sciences, where I bring together business administration and IT solutions. Alongside that I work as a working student at ELEO Zaun, where I look after the Google Ads presence for the UK market and automate recurring workflows to cut down on manual clicking.</span></p>
+          <p><span class="de">Angefangen habe ich mit Visual Computing. Daher kommt meine Liebe zu Bildern aus Zeichen und Pixeln, und deshalb kannst du oben selbst wählen, wie diese Seite gerendert wird.</span><span class="en">I started out in Visual Computing. That is where my love for pictures made of characters and pixels comes from, and why you can choose up top how this page renders.</span></p>
+        </div>
+        <figure class="profile">
+          <div class="profile-bar" aria-hidden="true"><i></i><i></i><i></i><span>profil.txt</span></div>
+          <dl>
+            <dt>name</dt><dd>Johannes Frisch</dd>
+            <dt><span class="de">alter</span><span class="en">age</span></dt><dd>22</dd>
+            <dt><span class="de">studium</span><span class="en">studies</span></dt><dd><span class="de">Wirtschaftsinformatik 2.0, HS Coburg · Ø <b>1,7</b></span><span class="en">Business Informatics 2.0, Coburg UAS · GPA <b>1.7</b></span></dd>
+            <dt>job</dt><dd><span class="de">Werkstudent Marketing</span><span class="en">Working student, marketing</span> @ <b>Eleo Zaun</b></dd>
+            <dt><span class="de">fokus</span><span class="en">focus</span></dt><dd><span class="de">Google Ads (UK), Automatisierung</span><span class="en">Google Ads (UK), automation</span></dd>
+            <dt><span class="de">sprachen</span><span class="en">languages</span></dt><dd><span class="de">Deutsch (Muttersprache), Englisch (sehr gut)</span><span class="en">German (native), English (fluent)</span></dd>
+            <dt>offline</dt><dd><span class="de">Wandern, Malen, Fußball, Gestalten</span><span class="en">Hiking, painting, football, making things</span></dd>
+          </dl>
+        </figure>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar">
+          <span class="no">01 / marketing</span>
+          <h3>Marketing</h3>
+          <p><span class="de">Kampagnen aufbauen, messen und verbessern. Aktuell vor allem Google Ads für UK, dazu Social Media und Pinterest.</span><span class="en">Building, measuring and improving campaigns. Right now mostly Google Ads for the UK, plus social media and Pinterest.</span></p>
+          <ul class="chips chips-links"><li><a href="#eleo">Google Ads</a></li><li><a href="#eleo">OpenAI Ads</a></li><li><a href="#eleo">Social Media</a></li><li><a href="#pinterest">Pinterest</a></li><li><a href="#pinterest">Canva</a></li><li><a href="#eleo"><span class="de">Internationale Kampagnen</span><span class="en">International campaigns</span></a></li></ul>
+        </article>
+        <article class="pillar">
+          <span class="no">02 / automation</span>
+          <h3><span class="de">Automatisierung &amp; Daten</span><span class="en">Automation &amp; data</span></h3>
+          <p><span class="de">Wenn etwas zehnmal dieselben Klicks braucht, schreibe ich ein Skript dafür, mit Python, APIs und KI.</span><span class="en">If something takes the same clicks ten times, I write a script for it, with Python, APIs and AI.</span></p>
+          <ul class="chips chips-links"><li><a href="#pinterest">Python</a></li><li><a href="#pinterest">Gemini API</a></li><li><a href="#ki-label">Google Colab</a></li><li><a href="#ki-label"><span class="de">KI-Kennzeichnung (EU AI Act)</span><span class="en">AI labelling (EU AI Act)</span></a></li><li><a href="#projekt-waltec">Data Analytics</a></li><li><a href="#projekt-bmw"><span class="de">Objekterkennung</span><span class="en">Object detection</span></a></li></ul>
+        </article>
+        <article class="pillar">
+          <span class="no">03 / build</span>
+          <h3><span class="de">Produkte bauen</span><span class="en">Building products</span></h3>
+          <p><span class="de">Von der Idee zum Prototyp: eine Wander-App, ein Würfelspiel, Mockups und Pitches für echte Firmen.</span><span class="en">From idea to prototype: a hiking app, a dice game, mockups and pitches for real companies.</span></p>
+          <ul class="chips chips-links"><li><a href="#gipfelpfad"><span class="de">App-Entwicklung</span><span class="en">App development</span></a></li><li><a href="#gipfelpfad">Web (HTML, CSS, JS)</a></li><li><a href="#flunkerdrache">Game Design</a></li><li><a href="#flunkerdrache"><span class="de">3D-Modellierung</span><span class="en">3D modelling</span></a></li><li><a href="#projekt-siemens"><span class="de">Mockups &amp; Prototypen</span><span class="en">Mockups &amp; prototypes</span></a></li><li><a href="#projekt-yoga"><span class="de">Pitches &amp; Geschäftsmodelle</span><span class="en">Pitches &amp; business models</span></a></li></ul>
+        </article>
+      </div>
+      <p class="chips-hint"><span class="de">Tipp: Ein Klick auf einen Skill führt zu dem Projekt, in dem ich ihn eingesetzt habe.</span><span class="en">Tip: click a skill to jump to the project where I used it.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 01 PROJEKTE ============ -->
+  <section class="block" id="projekte">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cmt">// 01</span>
+        <h2><span class="de">Projekte</span><span class="en">Projects</span></h2>
+        <p class="sub"><span class="de">Zwei eigene Projekte, an denen ich gerade baue, und Praxisprojekte aus dem Studium.</span><span class="en">Two projects of my own that I am building right now, plus industry projects from university.</span></p>
+      </div>
+
+      <article class="project gp jump" id="gipfelpfad">
+        <div class="gp-sky">
+          <canvas class="scene" id="mountain-canvas" aria-hidden="true"></canvas>
+          <span class="cap" aria-hidden="true">gipfelpfad.render(sonnenaufgang)</span>
+        </div>
+        <div class="gp-grid">
+          <div>
+            <div class="gp-kick"><span class="de">Eigenes Projekt</span><span class="en">Side project</span><span class="status"><span class="de">in Entwicklung</span><span class="en">in development</span></span></div>
+            <h3>GipfelPfad</h3>
+            <p class="gp-claim"><span class="de">Vom Tal zum Gipfel.</span><span class="en">From valley to summit.</span></p>
+            <p><span class="de">Eine kostenlose Wander- und Lauf-App auf Basis echter OpenStreetMap-Daten. Ohne Account, ohne Bezahlschranke, von Wanderern für Wanderer.</span><span class="en">A free hiking and running app built on real OpenStreetMap data. No account, no paywall, made by hikers for hikers.</span></p>
+            <ul class="gp-list">
+              <li><span class="de">Über 100.000 echte Wanderwege aus OpenStreetMap</span><span class="en">Over 100,000 real hiking routes from OpenStreetMap</span></li>
+              <li><span class="de">3D-Gelände, Gipfelwetter und Hütten am Weg</span><span class="en">3D terrain, summit weather and huts along the way</span></li>
+              <li><span class="de">Höhenprofil, DAV-Gehzeit, GPS-Tracking und GPX-Export</span><span class="en">Elevation profile, DAV walking time, GPS tracking and GPX export</span></li>
+              <li><span class="de">Karte, Satellit oder Topo mit einem Tipp</span><span class="en">Map, satellite or topo with one tap</span></li>
+              <li><span class="de">Android-App und Web-App fürs iPhone</span><span class="en">Android app and web app for iPhone</span></li>
+            </ul>
+            <a class="gp-link" href="https://johannesfresh.github.io/gipfelpfad/?lang=de" data-href-de="https://johannesfresh.github.io/gipfelpfad/?lang=de" data-href-en="https://johannesfresh.github.io/gipfelpfad/?lang=en" target="_blank" rel="noopener"><span class="de">Website ansehen</span><span class="en">Visit the website</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="gp-logos">
+            <figure class="gp-logo">
+              <div class="ascii-frame" id="logo-wrap">
+                <img id="logo-img" alt="GipfelPfad-Logo: weißer Berg mit orangefarbener Sonne auf grünem Grund" width="512" height="512" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'%3E%3Crect width='512' height='512' rx='112' fill='%231f6f43'/%3E%3Ccircle cx='372' cy='150' r='40' fill='%23e8772e'/%3E%3Cpath d='M70 410 L210 180 L300 320 L340 255 L450 410 Z' fill='%23ffffff'/%3E%3Cpath d='M210 180 L255 254 L210 290 L175 250 Z' fill='%23dfeae2'/%3E%3C/svg%3E">
+                <canvas id="logo-canvas" aria-hidden="true"></canvas>
+                <button type="button" id="logo-toggle" class="ascii-toggle" aria-pressed="true" hidden>
+                  <span class="off"><span class="de">Logo zeigen</span><span class="en">Show logo</span></span>
+                  <span class="on"><span class="t-term"><span class="de">ASCII zeigen</span><span class="en">Show ASCII</span></span><span class="t-riso"><span class="de">Druck zeigen</span><span class="en">Show print</span></span></span>
+                </button>
+              </div>
+              <!-- Druck-Design: eigenes Logo in den zwei Riso-Farben statt Raster -->
+              <img class="logo-print" alt="" aria-hidden="true" width="512" height="512" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'%3E%3Crect width='512' height='512' rx='112' fill='%23f4efe6'/%3E%3Ccircle cx='372' cy='150' r='40' fill='%23ff6c2f'/%3E%3Cpath d='M70 410 L210 180 L300 320 L340 255 L450 410 Z' fill='%230078bf'/%3E%3Cpath d='M210 180 L255 254 L210 290 L175 250 Z' fill='%23f4efe6' fill-opacity='.55'/%3E%3C/svg%3E">
+              <figcaption>logo.svg ⇄ logo.txt</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="gp-web" data-gallery="gipfelpfad">
+          <div class="gp-web-head">
+            <h4><span class="de">Die Website</span><span class="en">The website</span></h4>
+            <span class="gp-web-sub"><span class="de">Stellt die App vor und fragt in einer 2-Minuten-Umfrage, ob Wandernde wechseln würden.</span><span class="en">Introduces the app and asks in a two-minute survey whether hikers would switch.</span></span>
+          </div>
+          <div class="gp-devices">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>johannesfresh.github.io/gipfelpfad</span></div>
+              <div class="ascii-frame browser-view" id="gp-view">
+                <img id="gp-img" src="gpw/gp-hero.webp" width="1440" height="900" alt="Startseite der GipfelPfad-Website mit der Überschrift Vom Gipfelwunsch zur fertigen Tour" loading="lazy">
+                <canvas id="gp-canvas" aria-hidden="true"></canvas>
+                <button type="button" id="gp-toggle" class="ascii-toggle" aria-pressed="true" hidden>
+                  <span class="off"><span class="de">Bild zeigen</span><span class="en">Show image</span></span>
+                  <span class="on"><span class="t-term"><span class="de">ASCII zeigen</span><span class="en">Show ASCII</span></span><span class="t-riso"><span class="de">Druck zeigen</span><span class="en">Show print</span></span></span>
+                </button>
+              </div>
+            </div>
+            <div class="phone"><img src="gpw/gp-mobile.webp" width="600" height="1298" alt="GipfelPfad-Website auf dem Handy" loading="lazy"></div>
+          </div>
+          <div class="gp-shots">
+            <figure><img src="gpw/gp-kostenlos.webp" width="1440" height="900" alt="Abschnitt: Was anderswo ein Abo kostet, ist hier einfach dabei, mit Preis 0 Euro" loading="lazy"><figcaption><span class="de">Kostenlos statt Abo</span><span class="en">Free instead of a subscription</span></figcaption></figure>
+            <figure><img src="gpw/gp-idee.webp" width="1440" height="900" alt="Abschnitt: Planen, einschätzen, aufzeichnen. An einem Ort." loading="lazy"><figcaption><span class="de">Alles an einem Ort</span><span class="en">Everything in one place</span></figcaption></figure>
+            <figure><img src="gpw/gp-community.webp" width="1440" height="900" alt="Abschnitt: Jede Tour macht die App ein Stück besser, drei Stufen von OpenStreetMap bis zur Community" loading="lazy"><figcaption><span class="de">Wächst mit der Community</span><span class="en">Grows with the community</span></figcaption></figure>
+            <figure><img src="gpw/gp-umfrage.webp" width="1440" height="900" alt="Abschnitt: Würdest du wechseln? Umfrage mit Höhenprofil als Fortschrittsanzeige" loading="lazy"><figcaption><span class="de">Die Umfrage</span><span class="en">The survey</span></figcaption></figure>
+          </div>
+          <div class="gp-app">
+            <div class="gp-web-head">
+              <h4><span class="de">Die App</span><span class="en">The app</span></h4>
+              <span class="gp-web-sub"><span class="de">Touren finden, planen und prüfen, bevor man losgeht.</span><span class="en">Find, plan and check a tour before setting off.</span></span>
+            </div>
+            <div class="gp-phones">
+              <figure><img src="gpw/app-02-explore-list.webp" width="440" height="952" alt="Routenliste rund um Garmisch-Partenkirchen mit Länge, Höhenmetern und Gehzeit" loading="lazy"><figcaption><span class="de">Routen in der Nähe</span><span class="en">Routes nearby</span></figcaption></figure>
+              <figure><img src="gpw/app-06-planner-map.webp" width="440" height="952" alt="Routenplaner mit eingezeichneter Tour, 16,5 km und 2222 Höhenmetern" loading="lazy"><figcaption><span class="de">Eigene Tour zeichnen</span><span class="en">Draw your own tour</span></figcaption></figure>
+              <figure><img src="gpw/app-04-detail-profile.webp" width="440" height="952" alt="Höhenprofil einer Route mit Gehzeit nach DAV-Formel" loading="lazy"><figcaption><span class="de">Höhenprofil &amp; Gehzeit</span><span class="en">Elevation &amp; walking time</span></figcaption></figure>
+              <figure><img src="gpw/app-05c-detail-weather.webp" width="440" height="952" alt="Wetter am Start und am höchsten Punkt der Route" loading="lazy"><figcaption><span class="de">Wetter am Gipfel</span><span class="en">Summit weather</span></figcaption></figure>
+            </div>
+            <figure class="gp-video">
+              <video controls muted playsinline preload="none" poster="gpw/promo-poster.webp" width="1280" height="720">
+                <source src="gpw/promo.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="de">Vorstellungsvideo der App · 33 s</span><span class="en">App introduction video · 33 s</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project tavern jump" id="flunkerdrache" data-gallery="flunkerdrache">
+        <!-- Kopfbild wie bei GipfelPfad: Spielabend in der Taverne, in Punkten -->
+        <div class="tv-sky">
+          <canvas class="scene" id="tavern-canvas" role="img" aria-label="Animation in Punkten: Drache, Magier, Elfe, Zwerg, Kobold und Dieb spielen in einer Taverne am runden Tisch eine Runde Flunkerdrache. Der Drache blufft, wird beim Aufdecken erwischt und speit Feuer."></canvas>
+          <span class="cap" aria-hidden="true">flunkerdrache.render(spielabend)</span>
+        </div>
+        <div class="tv-grid">
+          <div class="ascii-frame tv-cover" id="fd-wrap">
+            <img id="fd-img" src="fd/cover.webp" width="1100" height="1100" alt="Schachtel-Cover von Flunkerdrache: Drache, Magier, Elfe, Zwerg, Kobold und Dieb würfeln in einer Taverne" loading="lazy">
+            <canvas id="fd-canvas" aria-hidden="true"></canvas>
+            <button type="button" id="fd-toggle" class="ascii-toggle" aria-pressed="true" hidden>
+              <span class="off"><span class="de">Bild zeigen</span><span class="en">Show image</span></span>
+              <span class="on"><span class="t-term"><span class="de">ASCII zeigen</span><span class="en">Show ASCII</span></span><span class="t-riso"><span class="de">Druck zeigen</span><span class="en">Show print</span></span></span>
+            </button>
+          </div>
+          <div>
+            <div class="tv-kick"><span class="de">Eigenes Spiel · Bluff-Würfelspiel</span><span class="en">Original game · bluffing dice game</span></div>
+            <h3>Flunkerdrache</h3>
+            <div class="tv-chips">
+              <span><span class="de">2–6 Spieler</span><span class="en">2–6 players</span></span>
+              <span><span class="de">ca. 20 Minuten</span><span class="en">about 20 minutes</span></span>
+              <span><span class="de">Prototyp produziert</span><span class="en">prototype produced</span></span>
+            </div>
+            <p><span class="de">Ein Würfelspiel ums Bluffen in der Taverne, das wir selbst erfunden haben. Sechs Helden bringen jede Runde durcheinander, denn jede Heldenkarte darf man einmal pro Spiel einsetzen.</span><span class="en">A bluffing dice game set in a tavern that we invented ourselves. Six heroes shake up every round, and each hero card can be played once per game.</span></p>
+            <h4><span class="de">Was wir gebaut haben</span><span class="en">What we built</span></h4>
+            <ul class="tv-list">
+              <li><span class="de">Regeln und sechs Heldenkarten mit eigenen Fähigkeiten</span><span class="en">Rules and six hero cards with their own abilities</span></li>
+              <li><span class="de">Druckpaket: Schachtel, Regelheft, Punkteblock, Sichtschirme</span><span class="en">Print kit: box, rulebook, score pad, player screens</span></li>
+              <li><span class="de">3D-Modell als Vorschau und ein physischer Prototyp</span><span class="en">3D model as a preview and a physical prototype</span></li>
+              <li><span class="de">Spielbare Web-Version gegen Computergegner</span><span class="en">Playable web version against computer opponents</span></li>
+            </ul>
+            <a class="tv-play" href="https://flunkerdrache.netlify.app" target="_blank" rel="noopener"><span class="de">Online spielen</span><span class="en">Play online</span> ↗</a>
+          </div>
+        </div>
+        <div class="tv-renders">
+          <img class="big" src="fd/render-5.webp" width="1200" height="800" alt="3D-Modell der geschlossenen Flunkerdrache-Schachtel mit Würfeln und zwei Heldenkarten auf einem Holztisch" loading="lazy">
+          <img src="fd/render-4.webp" width="1200" height="800" alt="3D-Modell der geöffneten Schachtel mit Spielanleitung, Heldenkarten und 24 Würfeln" loading="lazy">
+          <img src="fd/render-2.webp" width="1200" height="800" alt="3D-Modell eines Sichtschirms mit der Heldenkarte Zwerg und der Kurzregel" loading="lazy">
+          <img src="fd/render-3.webp" width="1200" height="800" alt="3D-Modell von drei Sichtschirmen mit Kobold, Drache und Elfe in der Taverne" loading="lazy">
+          <img src="fd/render-1.webp" width="1200" height="800" alt="3D-Modell der Schachtelrückseite mit dem Spielablauf in drei Bildern" loading="lazy">
+        </div>
+        <p class="tv-renders-cap"><span class="de">Der Prototyp als 3D-Modell: Schachtel, Inhalt, Sichtschirme und Rückseite, selbst modelliert und gerendert.</span><span class="en">The prototype as a 3D model: box, contents, player screens and back, modelled and rendered by me.</span></p>
+        <div class="tv-cards"><img src="fd/karte-drache.webp" alt="Heldenkarte Drache" width="476" height="666" loading="lazy" style="--r:-14deg;--y:14px"><img src="fd/karte-magier.webp" alt="Heldenkarte Magier" width="476" height="666" loading="lazy" style="--r:-8deg;--y:4px"><img src="fd/karte-elfe.webp" alt="Heldenkarte Elfe" width="476" height="666" loading="lazy" style="--r:-3deg;--y:0px"><img src="fd/karte-zwerg.webp" alt="Heldenkarte Zwerg" width="476" height="666" loading="lazy" style="--r:3deg;--y:0px"><img src="fd/karte-kobold.webp" alt="Heldenkarte Kobold" width="476" height="666" loading="lazy" style="--r:8deg;--y:4px"><img src="fd/karte-dieb.webp" alt="Heldenkarte Dieb" width="476" height="666" loading="lazy" style="--r:14deg;--y:14px"></div>
+      </article>
+
+      <h4 class="subhead"><span class="de">Praxisprojekte im Studium</span><span class="en">Industry projects at university</span></h4>
+      <div class="grid2">
+        <article class="card" data-project="projekt-bmw">
+<pre aria-hidden="true">┌──────────┐   ┌─ meta ──┐
+│  ┌──┐ 2D │ → │ obj: …  │
+│  └──┘    │   │ size: … │
+└──────────┘   └─────────┘</pre>
+          <div class="kicker"><span class="de">Hochschulprojekt mit BMW · 2025</span><span class="en">University project with BMW · 2025</span></div>
+          <h4>AI-Driven Asset Metadata Extraction</h4>
+          <p><span class="de">Ziel war ein digitaler Zwilling: Aus einem einzigen 2D-Bild sollte KI die Metadaten eines Objekts herauslesen, etwa seine Maße.</span><span class="en">The goal was a digital twin: AI should read an object's metadata, such as its dimensions, from a single 2D image.</span></p>
+          <p class="mine"><b><span class="de">Mein Teil:</span><span class="en">My part:</span></b> <span class="de">Programm entwickelt, Google Cloud und Gemini API angebunden, Prompt Engineering und Auswertung der Ergebnisse.</span><span class="en">Built the program, connected Google Cloud and the Gemini API, did the prompt engineering and analysed the results.</span></p>
+          <button type="button" class="card-more" aria-haspopup="dialog" aria-controls="projekt-bmw"><span class="de">Projekt ansehen</span><span class="en">View project</span> <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="card" data-project="projekt-siemens">
+<pre aria-hidden="true">  [A]──┐      ┌──[X]
+  [B]──┼─ ⇄ ──┼──[Y]
+  [C]──┘      └──[Z]</pre>
+          <div class="kicker">Siemens · 2025</div>
+          <h4><span class="de">Internes Matching-Tool</span><span class="en">Internal matching tool</span></h4>
+          <p><span class="de">Ein Werkzeug, das bei der Umstrukturierung von Abteilungen hilft, Personalentscheidungen zu treffen.</span><span class="en">A tool that supports staffing decisions when departments are restructured.</span></p>
+          <p class="mine"><b><span class="de">Mein Teil:</span><span class="en">My part:</span></b> <span class="de">Konzeptphase, Mockup, früher Prototyp und Concept Pitch bei Siemens.</span><span class="en">Concept phase, mockup, early prototype and the concept pitch at Siemens.</span></p>
+          <button type="button" class="card-more" aria-haspopup="dialog" aria-controls="projekt-siemens"><span class="de">Projekt ansehen</span><span class="en">View project</span> <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="card" data-project="projekt-waltec">
+<pre aria-hidden="true">  teil  | anz | monat
+  A-17  | ███ | ▁▃▅▇
+  B-02  | █   | ▇▅▃▁</pre>
+          <div class="kicker"><span class="de">Hochschulprojekt mit Waltec</span><span class="en">University project with Waltec</span></div>
+          <h4><span class="de">Datenanalyse von Bestelldaten</span><span class="en">Analysing order data</span></h4>
+          <p><span class="de">Waltec hat uns einen großen Datensatz zu bestellten Teilen gegeben. Wir haben ihn gefiltert und ausgewertet: welche Teile wie oft und wann bestellt werden und welche Muster sich daraus ablesen lassen.</span><span class="en">Waltec gave us a large dataset of ordered parts. We filtered and analysed it: which parts are ordered how often and when, and which patterns can be read from that.</span></p>
+          <button type="button" class="card-more" aria-haspopup="dialog" aria-controls="projekt-waltec"><span class="de">Projekt ansehen</span><span class="en">View project</span> <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="card" data-project="projekt-yoga">
+<pre aria-hidden="true">   ○
+  /|\   ⌂ → [_]
+  / \   b2b</pre>
+          <div class="kicker"><span class="de">Modul New Work</span><span class="en">New Work module</span></div>
+          <h4>Happy Yoga</h4>
+          <p><span class="de">Konzept und Pitch, wie ein Yogastudio mit Firmen kooperiert und Angebote fürs Homeoffice schafft.</span><span class="en">Concept and pitch for how a yoga studio can partner with companies and serve people working from home.</span></p>
+          <button type="button" class="card-more" aria-haspopup="dialog" aria-controls="projekt-yoga"><span class="de">Projekt ansehen</span><span class="en">View project</span> <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 WERDEGANG ============ -->
+  <section class="block" id="werdegang">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cmt">// 02</span>
+        <h2><span class="de">Werdegang</span><span class="en">Background</span></h2>
+      </div>
+      <div class="exp">
+        <ol class="timeline">
+          <li class="now jump" id="eleo">
+            <div class="when"><span class="de">seit März 2026</span><span class="en">since March 2026</span></div>
+            <h3>Eleo Zaun · <span class="de">Werkstudent Marketing</span><span class="en">Working student, marketing</span></h3>
+            <p><span class="de">E-Commerce für Zäune, Pavillons und Gartenmöbel.</span><span class="en">E-commerce for fences, gazebos and garden furniture.</span></p>
+            <ul class="steps">
+              <li><span class="de">Gestartet im Social-Media-Team</span><span class="en">Started in the social media team</span></li>
+              <li><span class="de">Jetzt verantwortlich für Google Ads, vor allem im UK-Markt: Kampagnen aufbauen und optimieren</span><span class="en">Now running Google Ads, mainly for the UK market: building and optimising campaigns</span></li>
+              <li><span class="de">Vorbereitung des Starts mit OpenAI Ads</span><span class="en">Preparing the launch on OpenAI Ads</span></li>
+              <li><span class="de">Designs für Social Media und Pinterest in Canva</span><span class="en">Social media and Pinterest designs in Canva</span></li>
+            </ul>
+            <div class="auto jump" id="ki-label">
+              <div class="kicker"><span class="de">Schwerpunkt KI-Kennzeichnung</span><span class="en">Focus: AI labelling</span></div>
+              <p><span class="de">Eigenständig für die Firma ausgearbeitet: wie wir KI-generierte Bilder nach dem EU AI Act rechtssicher kennzeichnen, was das Gesetz verlangt, was wir von KI-Anbietern wie Google erwarten müssen und welche Angaben, etwa „mit Gemini erstellt“, in den Metadaten der Bilder stehen, und wie Bilder sichtbar und in den Metadaten gekennzeichnet werden müssen.</span><span class="en">Worked out on my own for the company: how we label AI-generated images in line with the EU AI Act, what the law requires, what we must expect from AI providers such as Google, which information, such as "made with Gemini", sits in the images' metadata, and how images must be labelled both visibly and in their metadata.</span></p>
+              <p><span class="de">Dazu habe ich in Google Colab ein Werkzeug gebaut, das jeder im Team ohne Vorkenntnisse nutzen kann: Bilder hochladen, und es setzt das sichtbare Label und schreibt die Kennzeichnung in die Metadaten.</span><span class="en">I also built a tool for it in Google Colab that anyone on the team can use without prior knowledge: upload images and it adds the visible label and writes the labelling into the metadata.</span></p>
+            </div>
+            <div class="auto jump" id="pinterest">
+              <div class="kicker"><span class="de">Schwerpunkt Automatisierung</span><span class="en">Focus: automation</span></div>
+              <p><span class="de">Ich suche Abläufe, die viele Klicks kosten, und automatisiere sie. Größtes Beispiel ist die Pinterest-Pipeline:</span><span class="en">I look for workflows that cost a lot of clicks and automate them. The biggest example is the Pinterest pipeline:</span></p>
+              <pre class="flow" aria-label="pixx.io → Canva → WordPress → Gemini API → Google Sheets → CSV × 5 → Pinterest">pixx.io → Canva → WordPress
+   → Gemini API → Google Sheets
+   → CSV × 5 → Pinterest</pre>
+              <!-- Nur im Design "Pipeline": ein Bild läuft beim Scrollen durch die Stationen und kommt als fünf Pins heraus -->
+              <div class="only-flow fl-pipe" aria-hidden="true">
+                <ol class="fl-st-list">
+                  <li class="fl-st"><i></i><b>pixx.io</b><em><span class="de">Bild holen</span><span class="en">fetch image</span></em></li>
+                  <li class="fl-st"><i></i><b>Canva</b><em><span class="de">gestalten</span><span class="en">design</span></em></li>
+                  <li class="fl-st"><i></i><b>WordPress</b><em><span class="de">hochladen</span><span class="en">upload</span></em></li>
+                  <li class="fl-st"><i></i><b>Gemini API</b><em><span class="de">Texte × 5</span><span class="en">copy × 5</span></em></li>
+                  <li class="fl-st"><i></i><b>Google Sheets</b><em><span class="de">sammeln</span><span class="en">collect</span></em></li>
+                  <li class="fl-st"><i></i><b>CSV × 5</b><em>export</em></li>
+                  <li class="fl-st"><i></i><b>Pinterest</b><em><span class="de">veröffentlichen</span><span class="en">publish</span></em></li>
+                </ol>
+                <div class="fl-packet"><span></span></div>
+                <div class="fl-pins"><span>DE</span><span>FR</span><span>NL</span><span>IT</span><span>UK</span></div>
+              </div>
+              <p><span class="de">Python in Google Colab holt Produktbilder, lädt sie hoch und lässt Gemini per API Titel, Beschreibung, Board und Keywords schreiben, direkt für Deutschland, Frankreich, die Niederlande, Italien und UK.</span><span class="en">Python in Google Colab fetches product images, uploads them and has Gemini write titles, descriptions, boards and keywords via API, straight for Germany, France, the Netherlands, Italy and the UK.</span></p>
+              <div class="before-after">
+                <div>
+                  <h5><span class="de">Vorher, für jeden Pin</span><span class="en">Before, for every pin</span></h5>
+                  <p><span class="de">Bild suchen, in Canva gestalten, exportieren, Titel, Beschreibung und Keywords schreiben, in vier Sprachen übersetzen, einzeln hochladen und eintragen.</span><span class="en">Find an image, design it in Canva, export it, write title, description and keywords, translate them into four languages, upload and enter each one by hand.</span></p>
+                </div>
+                <div>
+                  <h5><span class="de">Heute</span><span class="en">Now</span></h5>
+                  <p><span class="de">Ich wähle und gestalte nur noch das Bild. Upload nach WordPress, Texte in fünf Sprachen, Google Sheet und die fünf CSV-Dateien für Pinterest erledigt das Skript.</span><span class="en">I only choose and design the image. Upload to WordPress, copy in five languages, the Google Sheet and the five CSV files for Pinterest are done by the script.</span></p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="when"><span class="de">seit 03/2025</span><span class="en">since 03/2025</span></div>
+            <h3>B.&nbsp;Sc. <span class="de">Wirtschaftsinformatik 2.0</span><span class="en">Business Informatics 2.0</span></h3>
+            <p><span class="de">Hochschule Coburg · aktueller Notenschnitt 1,7. Schwerpunkte: Data- und Knowledge-Engineering, Content Creation, Rapid Prototyping, Innovationsstrategien sowie Teampsychologie und -motivation.</span><span class="en">Coburg University of Applied Sciences · current GPA 1.7 (German scale). Focus: data and knowledge engineering, content creation, rapid prototyping, innovation strategy, team psychology and motivation.</span></p>
+          </li>
+          <li>
+            <div class="when">10/2023 – 02/2025</div>
+            <h3>B.&nbsp;Sc. Visual Computing</h3>
+            <p><span class="de">Hochschule Coburg · digitale Bilder erzeugen, analysieren und verarbeiten. Daher kommt auch meine Liebe zu Bildern aus Zeichen.</span><span class="en">Coburg University of Applied Sciences · creating, analysing and processing digital images. That is where my love for pictures made of characters comes from.</span></p>
+          </li>
+          <li>
+            <div class="when">06/2015 – 09/2023</div>
+            <h3>Abitur</h3>
+            <p>Hennebergisches Gymnasium „Georg Ernst“</p>
+          </li>
+        </ol>
+        <div class="side-col">
+          <div class="stage"><canvas class="scene" id="ads-canvas" aria-hidden="true"></canvas></div>
+          <div class="stage-cap">eleo.ads.render(kampagnen) · <span class="de">Google Ads in 3D-ASCII</span><span class="en">Google Ads in 3D ASCII</span></div>
+          <div class="extra">
+            <h4><span class="de">Engagement</span><span class="en">Volunteering</span></h4>
+            <ul>
+              <li><b><span class="de">seit 10/2025</span><span class="en">since 10/2025</span></b> <span class="de">Mitglied bei WirGestalten: Workshops und Feiern organisieren</span><span class="en">Member of WirGestalten: organising workshops and events</span></li>
+              <li><b>09/2024 – 02/2025</b> <span class="de">Mentor im Studiengang Visual Computing: Erstsemester beim Einstieg ins Studium begleitet</span><span class="en">Mentor in the Visual Computing programme, helping first-year students settle in</span></li>
+            </ul>
+            <h4><span class="de">Nebenjobs</span><span class="en">Part-time jobs</span></h4>
+            <ul>
+              <li><b>05/2023 – 08/2025</b> <span class="de">Aushilfe bei Schönes Wohnen, Waldau</span><span class="en">Assistant at Schönes Wohnen, Waldau</span></li>
+              <li><b>10/2021</b> <span class="de">Ferienjob bei Angermüller Bau, Untersiemau</span><span class="en">Holiday job at Angermüller Bau, Untersiemau</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 KONTAKT ============ -->
+  <section class="block" id="kontakt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cmt">// 03</span>
+        <h2><span class="de">Kontakt</span><span class="en">Contact</span></h2>
+      </div>
+      <div class="contact-box">
+        <div>
+          <p><span class="de">Du willst über ein Projekt, eine Stelle oder Google Ads sprechen? Schreib mir einfach.</span><span class="en">Want to talk about a project, a role or Google Ads? Just drop me a line.</span></p>
+          <div class="contact-links" id="contact-links">
+            <span class="todo" id="contact-todo"><span class="de">Platzhalter: E-Mail und LinkedIn in js/main.js eintragen</span><span class="en">Placeholder: add email and LinkedIn in js/main.js</span></span>
+          </div>
+        </div>
+        <figure class="bouquet">
+          <div class="stage"><canvas class="scene" id="bouquet-canvas" aria-hidden="true"></canvas></div>
+          <figcaption class="stage-cap"><span class="de">strauss.render() · danke fürs Vorbeischauen</span><span class="en">bouquet.render() · thanks for stopping by</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJEKT-DETAILS (öffnen sich aus den Praxisprojekt-Karten) ============ -->
+  <dialog class="pd" id="projekt-bmw" aria-labelledby="pd-bmw-t">
+    <button type="button" class="pd-close" aria-label="Schließen / Close">✕</button>
+    <div class="pd-inner">
+      <div class="kicker"><span class="de">Hochschulprojekt mit Google und BMW · Data &amp; Knowledge Engineering · 2025</span><span class="en">University project with Google and BMW · Data &amp; Knowledge Engineering · 2025</span></div>
+      <h3 id="pd-bmw-t"><span class="de">KI misst Objekte, eine Datenbank hält sie ehrlich</span><span class="en">AI measures objects, a database keeps it honest</span></h3>
+      <p class="pd-lead"><span class="de">Aus einem Foto eines Industrieobjekts sollte ein System automatisch erkennen, was es ist, und seine echten Maße ableiten. Grundlage für einen digitalen Zwilling.</span><span class="en">From a single photo of an industrial object, the system should recognise what it is and work out its real dimensions, as a basis for a digital twin.</span></p>
+      <dl class="pd-facts">
+        <div><dt><span class="de">Rahmen</span><span class="en">Setting</span></dt><dd><span class="de">3-wöchiges Projekt, 3. Semester</span><span class="en">3-week project, 3rd semester</span></dd></div>
+        <div><dt>Team</dt><dd><span class="de">6 Personen</span><span class="en">6 people</span></dd></div>
+        <div><dt><span class="de">Meine Rolle</span><span class="en">My role</span></dt><dd><span class="de">Architektur &amp; technische Umsetzung</span><span class="en">Architecture &amp; build</span></dd></div>
+        <div><dt><span class="de">Werkzeuge</span><span class="en">Tools</span></dt><dd>Python, Gemini API, Firestore, Cloud Storage, Streamlit, Jupyter</dd></div>
+      </dl>
+
+      <h4><span class="de">Das Problem</span><span class="en">The problem</span></h4>
+      <p><span class="de">Gemini erkennt Objekte sehr gut, misst aber schlecht. Ohne Bezugsgröße lieferte das Modell oft unrealistische Maße, und dieselbe Anfrage brachte jedes Mal andere Werte. Bounding Boxes und 3D-Rahmen im Bild haben nicht geholfen: Gemini rechnet nicht geometrisch, sondern greift auf Vorwissen darüber zurück, wie groß solche Objekte typischerweise sind.</span><span class="en">Gemini recognises objects very well but measures them poorly. Without a reference it often returned unrealistic dimensions, and the same request gave different values each time. Bounding boxes and 3D frames drawn into the image did not help: Gemini does not measure geometrically, it relies on prior knowledge of how big such objects usually are.</span></p>
+
+      <h4><span class="de">Die Lösung: KI plus Wissensdatenbank</span><span class="en">The solution: AI plus a knowledge base</span></h4>
+      <ol class="pd-steps">
+        <li><b><span class="de">KI-Analyse.</span><span class="en">AI analysis.</span></b> <span class="de">Gemini erkennt das Objekt, sucht per Google-Suche nach Herstellerdaten und gibt alles als strenges JSON zurück. Jeder Wert ist als „geschätzt“ oder „belegt“ markiert.</span><span class="en">Gemini identifies the object, looks up manufacturer data via Google Search and returns everything as strict JSON. Every value is flagged as “estimated” or “confirmed”.</span></li>
+        <li><b><span class="de">Semantischer Abgleich.</span><span class="en">Semantic matching.</span></b> <span class="de">Das System sucht passende Einträge in der Referenzdatenbank, mit Synonymen („Akkuschrauber“, „Bohrschrauber“) und ohne störende Modellnummern.</span><span class="en">The system searches the reference database for matching entries, using synonyms (“cordless screwdriver”, “drill driver”) and ignoring unreliable model numbers.</span></li>
+        <li><b><span class="de">Bildvergleich als Sicherung.</span><span class="en">Image check as a safeguard.</span></b> <span class="de">Gemini vergleicht Foto und Referenzbild und darf nur mit JA oder NEIN antworten. Nur bei JA werden die echten Maße aus der Datenbank übernommen.</span><span class="en">Gemini compares the photo with the reference image and may only answer YES or NO. Only on YES are the real dimensions taken from the database.</span></li>
+        <li><b><span class="de">Speichern und protokollieren.</span><span class="en">Store and log.</span></b> <span class="de">Ergebnis, Prompt, Datenquelle und Laufzeiten landen in Firestore, damit sich Versionen sauber vergleichen lassen.</span><span class="en">Result, prompt, data source and timings go to Firestore so versions can be compared properly.</span></li>
+      </ol>
+
+      <div class="pd-gallery" data-gallery="bmw">
+        <figure><img src="proj/bmw-ergebnis.webp" width="1249" height="606" loading="lazy" alt="Ergebnisansicht der Anwendung: erkanntes Objekt Gabelstapler mit KI-Begründung und Maßen"><figcaption><span class="de">Ergebnis: Objekt erkannt, Maße mit Begründung</span><span class="en">Result: object identified, dimensions with reasoning</span></figcaption></figure>
+        <figure><img src="proj/bmw-pipeline.webp" width="763" height="554" loading="lazy" alt="Kreisdiagramm der Analysepipeline: hochladen, normalisieren, KI-Analyse, Wissensabgleich, Bildvergleich, speichern"><figcaption><span class="de">Die Analysepipeline als Kreislauf</span><span class="en">The analysis pipeline as a cycle</span></figcaption></figure>
+        <figure><img src="proj/bmw-trichter.webp" width="625" height="454" loading="lazy" alt="Trichter: multimodale Daten, Gemini-Analyse, Google-Suche, Wissensanreicherung, semantischer Abgleich, validierte Hypothese"><figcaption><span class="de">Vom Bild zur geprüften Aussage</span><span class="en">From image to verified statement</span></figcaption></figure>
+        <figure><img src="proj/bmw-3d-rahmen.webp" width="572" height="615" loading="lazy" alt="Werkzeugwagen mit eingezeichnetem roten 3D-Rahmen"><figcaption><span class="de">Früher Test mit 3D-Rahmen, ohne messbaren Gewinn</span><span class="en">Early test with a 3D frame, no measurable gain</span></figcaption></figure>
+        <figure><img src="proj/bmw-ausblick.webp" width="912" height="665" loading="lazy" alt="Sechseck-Grafik einer Wissensdatenbank der nächsten Generation mit CAD-Daten und Digital-Twin-Anbindung"><figcaption><span class="de">Ausblick: Wissensbasis mit CAD-Daten und Digital Twin</span><span class="en">Outlook: knowledge base with CAD data and a digital twin</span></figcaption></figure>
+      </div>
+
+      <h4><span class="de">Ergebnis gegenüber der ersten Version</span><span class="en">Result compared with the first version</span></h4>
+      <div class="pd-stats">
+        <div><b>~99&nbsp;%</b><span class="de">schnellere Datenbanksuche, weil erst nach Objekten und dann nach Bildern gesucht wird</span><span class="en">faster database lookup, because it searches objects first and images second</span></div>
+        <div><b>−83&nbsp;%</b><span class="de">Abweichung bei der Höhe</span><span class="en">error in height</span></div>
+        <div><b>−22&nbsp;%</b><span class="de">Abweichung bei der Länge</span><span class="en">error in length</span></div>
+      </div>
+      <p class="pd-note"><span class="de">Gemessen als Median über die Testbilder, verglichen mit der ersten, rein bildbasierten Version.</span><span class="en">Measured as the median over the test images, compared with the first, purely image-based version.</span></p>
+
+      <h4><span class="de">Mein Teil</span><span class="en">My part</span></h4>
+      <ul class="pd-list">
+        <li><span class="de">Architekturentscheidungen für Oberfläche, Datenbank und Analysepipeline</span><span class="en">Architecture decisions for the interface, database and analysis pipeline</span></li>
+        <li><span class="de">Erste Oberfläche in Streamlit, später gemeinsame Version im Jupyter Notebook</span><span class="en">First interface in Streamlit, later a shared version in a Jupyter notebook</span></li>
+        <li><span class="de">Google Cloud, Gemini API und Firestore angebunden, Wissensdatenbank integriert</span><span class="en">Connected Google Cloud, the Gemini API and Firestore, integrated the knowledge base</span></li>
+        <li><span class="de">Prompt Engineering, Objektvermessung und Auswertung beider Systemversionen</span><span class="en">Prompt engineering, object measurement and evaluation of both system versions</span></li>
+      </ul>
+
+      <h4><span class="de">Was ich mitnehme</span><span class="en">What I took away</span></h4>
+      <p><span class="de">Ein funktionierendes KI-System besteht nicht nur aus dem Modell. Entscheidend sind Daten, Wissen und eine Architektur, die ehrlich kennzeichnet, was belegt und was nur geschätzt ist.</span><span class="en">A working AI system is more than the model. What matters is data, knowledge and an architecture that is honest about what is confirmed and what is only estimated.</span></p>
+    </div>
+  </dialog>
+
+  <dialog class="pd" id="projekt-siemens" aria-labelledby="pd-siemens-t">
+    <button type="button" class="pd-close" aria-label="Schließen / Close">✕</button>
+    <div class="pd-inner">
+      <div class="kicker"><span class="de">Siemens · Innovationssysteme und -strategien · 2025</span><span class="en">Siemens · Innovation systems and strategy · 2025</span></div>
+      <h3 id="pd-siemens-t">TalentMatch</h3>
+      <p class="pd-lead"><span class="de">Wenn Abteilungen umstrukturiert werden, landen Mitarbeitende oft in einer Transfergesellschaft. TalentMatch hilft, für sie eine neue passende Stelle zu finden, und schaut dabei nicht nur auf den Abschluss.</span><span class="en">When departments are restructured, employees often move into a transfer company. TalentMatch helps find them a new role that fits, looking at more than just their degree.</span></p>
+      <dl class="pd-facts">
+        <div><dt><span class="de">Rahmen</span><span class="en">Setting</span></dt><dd><span class="de">Modul im 1. Semester</span><span class="en">1st-semester module</span></dd></div>
+        <div><dt><span class="de">Ergebnis</span><span class="en">Outcome</span></dt><dd><span class="de">Concept Pitch bei Siemens</span><span class="en">Concept pitch at Siemens</span></dd></div>
+        <div><dt><span class="de">Mein Teil</span><span class="en">My part</span></dt><dd><span class="de">Konzept, Mockups, Prototyp, Pitch</span><span class="en">Concept, mockups, prototype, pitch</span></dd></div>
+        <div><dt><span class="de">Werkzeuge</span><span class="en">Tools</span></dt><dd>Python (Flask), HTML, CSS</dd></div>
+      </dl>
+
+      <h4><span class="de">Die Idee</span><span class="en">The idea</span></h4>
+      <p><span class="de">Jedes Profil besteht aus vier Teilen: Abschluss, Fähigkeiten, Persönliches und Portfolio. Dazu kommen Persönlichkeitstests wie Hogan oder DISG, kurze Situationsfragen und auch Freizeit und Hobbys, denn viele Eigenschaften, die Firmen suchen, zeigen sich genau dort.</span><span class="en">Every profile has four parts: degree, skills, personal and portfolio. On top come personality tests such as Hogan or DISC, short situational questions, and leisure activities too, because many traits companies look for show up exactly there.</span></p>
+      <ul class="pd-list">
+        <li><span class="de">Matching mit Prozentwert: Welche Wünsche erfüllt eine Stelle, welche nicht?</span><span class="en">Matching with a percentage: which wishes does a role meet, and which not?</span></li>
+        <li><span class="de">Arbeitgeber sehen Kandidaten mit Passung, Lücken und kurzer Zusammenfassung</span><span class="en">Employers see candidates with fit, gaps and a short summary</span></li>
+        <li><span class="de">Wischen zum Auswählen, Nachrichten direkt in der App</span><span class="en">Swipe to shortlist, messages right inside the app</span></li>
+      </ul>
+
+      <div class="pd-gallery" data-gallery="siemens">
+        <figure><img src="proj/tm-profil.webp" width="1594" height="910" loading="lazy" alt="Mockup: Profil einer Mitarbeiterin mit Werdegang, Wünschen und Gehalt"><figcaption><span class="de">Profil mit Werdegang und Wünschen</span><span class="en">Profile with career and wishes</span></figcaption></figure>
+        <figure><img src="proj/tm-match.webp" width="1600" height="818" loading="lazy" alt="Mockup: Stelle bei Siemens mit 96 Prozent Passung und Liste erfüllter und nicht erfüllter Wünsche"><figcaption><span class="de">Passung in Prozent, erfüllte und offene Wünsche</span><span class="en">Fit in percent, met and open wishes</span></figcaption></figure>
+        <figure><img src="proj/tm-jobangebote.webp" width="1554" height="864" loading="lazy" alt="Mockup: passende Jobangebote verschiedener Unternehmen als Kacheln"><figcaption><span class="de">Passende Jobangebote</span><span class="en">Matching job offers</span></figcaption></figure>
+        <figure><img src="proj/tm-arbeitgeber.webp" width="1600" height="841" loading="lazy" alt="Mockup: Arbeitgeberansicht mit Kandidatin, Passung und Zusammenfassung"><figcaption><span class="de">Sicht des Arbeitgebers</span><span class="en">Employer view</span></figcaption></figure>
+        <figure><img src="proj/tm-swipe.webp" width="1600" height="804" loading="lazy" alt="Mockup: Kandidatin als Karte mit Haken und Kreuz zum Auswählen"><figcaption><span class="de">Auswählen per Wischen</span><span class="en">Shortlisting by swiping</span></figcaption></figure>
+        <figure><img src="proj/tm-stelle.webp" width="1600" height="790" loading="lazy" alt="Mockup: Stellenanzeige Procurement Data Analyst mit Anforderungen"><figcaption><span class="de">Stellenanzeige anlegen</span><span class="en">Creating a job ad</span></figcaption></figure>
+        <figure><img src="proj/tm-nachrichten.webp" width="1567" height="817" loading="lazy" alt="Mockup: Nachrichtenansicht mit Unternehmen"><figcaption><span class="de">Nachrichten</span><span class="en">Messages</span></figcaption></figure>
+        <figure><img src="proj/tm-prototyp.webp" width="1339" height="688" loading="lazy" alt="Screenshot des Prototyps im Browser: Startseite mit Profil"><figcaption><span class="de">Früher Prototyp in Flask</span><span class="en">Early prototype in Flask</span></figcaption></figure>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pd" id="projekt-waltec" aria-labelledby="pd-waltec-t">
+    <button type="button" class="pd-close" aria-label="Schließen / Close">✕</button>
+    <div class="pd-inner">
+      <div class="kicker"><span class="de">Hochschulprojekt mit Waltec · Business Analytics · 2026</span><span class="en">University project with Waltec · Business Analytics · 2026</span></div>
+      <h3 id="pd-waltec-t"><span class="de">Welche Ersatzteile gehören ins Lager?</span><span class="en">Which spare parts belong in stock?</span></h3>
+      <p class="pd-lead"><span class="de">Waltec baut Maschinen und liefert die Ersatzteile dazu. Bisher wurde vor allem nach Erfahrung entschieden, wie viel von welchem Teil auf Lager liegt. Wir haben aus den Rohdaten eine Entscheidungsgrundlage gemacht.</span><span class="en">Waltec builds machines and supplies their spare parts. Until now, how much of each part to stock was mostly decided by experience. We turned the raw data into a basis for decisions.</span></p>
+      <dl class="pd-facts">
+        <div><dt><span class="de">Rahmen</span><span class="en">Setting</span></dt><dd><span class="de">Modul im 4. Semester</span><span class="en">4th-semester module</span></dd></div>
+        <div><dt><span class="de">Daten</span><span class="en">Data</span></dt><dd><span class="de">ERP-Export (SQL) plus Excel-Lagerlisten, rund zehn Jahre</span><span class="en">ERP export (SQL) plus Excel stock lists, about ten years</span></dd></div>
+        <div><dt><span class="de">Werkzeuge</span><span class="en">Tools</span></dt><dd>Python, Jupyter, XGBoost, Excel</dd></div>
+      </dl>
+
+      <h4><span class="de">Das Problem</span><span class="en">The problem</span></h4>
+      <p><span class="de">Fehlt ein Teil, steht beim Kunden die Maschine still, und es braucht Eilbestellungen und Expressversand. Gleichzeitig binden Teile, die kaum jemand bestellt, Geld im Lager. Auswertungen waren bisher nur mit Programmierung möglich.</span><span class="en">When a part is missing, the customer’s machine stands still and rush orders and express shipping follow. At the same time, parts that hardly anyone orders tie up money in stock. Until now, any analysis needed programming.</span></p>
+
+      <h4><span class="de">Was wir gemacht haben</span><span class="en">What we did</span></h4>
+      <ol class="pd-steps">
+        <li><b><span class="de">Daten bereinigt.</span><span class="en">Cleaned the data.</span></b> <span class="de">Dubletten entfernt, Datumslogik geprüft (Auftrag vor Lieferung vor Rechnung), fehlende Preise nach festen Regeln ergänzt.</span><span class="en">Removed duplicates, checked date logic (order before delivery before invoice), filled missing prices with fixed rules.</span></li>
+        <li><b><span class="de">ABC/XYZ-Analyse.</span><span class="en">ABC/XYZ analysis.</span></b> <span class="de">Welche Teile bringen den meisten Umsatz, und wie gleichmäßig werden sie bestellt?</span><span class="en">Which parts bring the most revenue, and how evenly are they ordered?</span></li>
+        <li><b><span class="de">Lieferzeit und Kapitalbindung.</span><span class="en">Lead time and tied-up capital.</span></b> <span class="de">Kritische Teile finden: lange Wiederbeschaffung bei hoher Nachfrage, oder viel Lagerwert ohne Bewegung.</span><span class="en">Finding critical parts: long lead time with high demand, or high stock value with no movement.</span></li>
+        <li><b><span class="de">Prognose.</span><span class="en">Forecast.</span></b> <span class="de">Ein XGBoost-Modell schätzt den künftigen Bedarf, auch bei unregelmäßig bestellten Teilen.</span><span class="en">An XGBoost model estimates future demand, including parts that are ordered irregularly.</span></li>
+        <li><b><span class="de">Bestandsvorschlag.</span><span class="en">Stock recommendation.</span></b> <span class="de">Ein Dashboard schlägt Mindestbestand und Bestellpunkt je Teil vor, abhängig von Lieferzeit und Nachfrageschwankung.</span><span class="en">A dashboard suggests minimum stock and reorder point per part, based on lead time and demand variability.</span></li>
+      </ol>
+      <h4><span class="de">So sieht das Dashboard aus</span><span class="en">What the dashboard looks like</span></h4>
+      <p class="pd-note"><span class="de">Nachgebaute Beispielansicht mit erfundenen Zahlen.</span><span class="en">A rebuilt sample view with made-up numbers.</span></p>
+      <div class="wd" role="group" aria-label="Beispiel-Dashboard Ersatzteillager / Sample spare-parts dashboard">
+        <div class="wd-bar">
+          <b><span class="de">Ersatzteillager · Bestandsvorschlag</span><span class="en">Spare-parts stock · recommendation</span></b>
+          <span class="wd-tag"><span class="de">Beispieldaten</span><span class="en">Sample data</span></span>
+        </div>
+        <div class="wd-kpis">
+          <div><span><span class="de">Teile im Sortiment</span><span class="en">Parts in range</span></span><b>1.240</b></div>
+          <div><span><span class="de">Lagerwert</span><span class="en">Stock value</span></span><b>2,4 <small>Mio. €</small></b></div>
+          <div><span><span class="de">Ohne Bewegung (12 Mon.)</span><span class="en">No movement (12 mo.)</span></span><b>410 <small>T€</small></b></div>
+          <div class="is-warn"><span><span class="de">Unter Bestellpunkt</span><span class="en">Below reorder point</span></span><b>37 <small><span class="de">Teile</span><span class="en">parts</span></small></b></div>
+        </div>
+        <div class="wd-row">
+          <div class="wd-panel">
+            <h5><span class="de">ABC/XYZ-Matrix · Anzahl Teile</span><span class="en">ABC/XYZ matrix · number of parts</span></h5>
+            <table class="wd-matrix">
+              <thead><tr><th></th><th scope="col" title="gleichmäßig / steady">X</th><th scope="col" title="schwankend / variable">Y</th><th scope="col" title="sporadisch / sporadic">Z</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A</th><td style="--v:.13" title="A·X: 62">62</td><td style="--v:.09" title="A·Y: 41">41</td><td style="--v:.04" title="A·Z: 19">19</td></tr>
+                <tr><th scope="row">B</th><td style="--v:.19" title="B·X: 88">88</td><td style="--v:.23" title="B·Y: 104">104</td><td style="--v:.14" title="B·Z: 66">66</td></tr>
+                <tr><th scope="row">C</th><td style="--v:.26" title="C·X: 120">120</td><td style="--v:.6" title="C·Y: 278">278</td><td style="--v:1" title="C·Z: 462">462</td></tr>
+              </tbody>
+            </table>
+            <p class="wd-legend"><span class="de">A = 80 % des Umsatzes · X = gleichmäßig bestellt, Z = sporadisch</span><span class="en">A = 80 % of revenue · X = ordered steadily, Z = sporadically</span></p>
+          </div>
+          <div class="wd-panel">
+            <h5><span class="de">Hydraulikdichtung HD-40 · Bedarf pro Monat</span><span class="en">Hydraulic seal HD-40 · demand per month</span></h5>
+            <svg class="wd-chart" viewBox="0 0 360 152" role="img" aria-label="Monatsbedarf Januar bis September 34 bis 52 Stück, Prognose Oktober bis Dezember 50, 55 und 58 Stück, Bestellpunkt 45">
+              <g class="wd-grid"><line x1="24" x2="356" y1="20" y2="20"/><line x1="24" x2="356" y1="60" y2="60"/><line x1="24" x2="356" y1="100" y2="100"/></g>
+              <g class="wd-ax"><text x="18" y="24">60</text><text x="18" y="64">40</text><text x="18" y="104">20</text></g>
+              <line class="wd-base" x1="24" x2="356" y1="140" y2="140"/>
+              <g class="wd-ist">
+                <rect x="30" y="72" width="20" height="68" rx="3"><title>Jan: 34</title></rect>
+                <rect x="57" y="58" width="20" height="82" rx="3"><title>Feb: 41</title></rect>
+                <rect x="84" y="64" width="20" height="76" rx="3"><title>Mär: 38</title></rect>
+                <rect x="111" y="50" width="20" height="90" rx="3"><title>Apr: 45</title></rect>
+                <rect x="138" y="36" width="20" height="104" rx="3"><title>Mai: 52</title></rect>
+                <rect x="165" y="44" width="20" height="96" rx="3"><title>Jun: 48</title></rect>
+                <rect x="192" y="52" width="20" height="88" rx="3"><title>Jul: 44</title></rect>
+                <rect x="219" y="62" width="20" height="78" rx="3"><title>Aug: 39</title></rect>
+                <rect x="246" y="46" width="20" height="94" rx="3"><title>Sep: 47</title></rect>
+              </g>
+              <g class="wd-prog">
+                <rect x="273" y="40" width="20" height="100" rx="3"><title>Okt (Prognose): 50</title></rect>
+                <rect x="300" y="30" width="20" height="110" rx="3"><title>Nov (Prognose): 55</title></rect>
+                <rect x="327" y="24" width="20" height="116" rx="3"><title>Dez (Prognose): 58</title></rect>
+              </g>
+              <line class="wd-rop" x1="24" x2="356" y1="50" y2="50"/>
+              <g class="wd-mon"><text x="40" y="151">J</text><text x="148" y="151">M</text><text x="256" y="151">S</text><text x="337" y="151">D</text></g>
+            </svg>
+            <p class="wd-legend"><i class="k-ist"></i><span class="de">Ist</span><span class="en">Actual</span> <i class="k-prog"></i><span class="de">Prognose (XGBoost)</span><span class="en">Forecast (XGBoost)</span> <i class="k-rop"></i><span class="de">Bestellpunkt 45</span><span class="en">Reorder point 45</span></p>
+          </div>
+        </div>
+        <div class="wd-panel">
+          <h5><span class="de">Vorschlag je Teil</span><span class="en">Recommendation per part</span></h5>
+          <div class="wd-scroll">
+          <table class="wd-table">
+            <thead><tr><th scope="col"><span class="de">Teil</span><span class="en">Part</span></th><th scope="col"><span class="de">Klasse</span><span class="en">Class</span></th><th scope="col" class="n"><span class="de">Bestand</span><span class="en">Stock</span></th><th scope="col" class="n"><span class="de">Sicherheit</span><span class="en">Safety</span></th><th scope="col" class="n"><span class="de">Bestellpunkt</span><span class="en">Reorder pt.</span></th><th scope="col"><span class="de">Vorschlag</span><span class="en">Action</span></th></tr></thead>
+            <tbody>
+              <tr><td>HD-40 <small><span class="de">Hydraulikdichtung</span><span class="en">hydraulic seal</span></small></td><td>A·Y</td><td class="n">31</td><td class="n">18</td><td class="n">45</td><td><span class="wd-st is-order">▲ <span class="de">24 nachbestellen</span><span class="en">reorder 24</span></span></td></tr>
+              <tr><td>AR-1300 <small><span class="de">Antriebsriemen</span><span class="en">drive belt</span></small></td><td>A·X</td><td class="n">64</td><td class="n">12</td><td class="n">40</td><td><span class="wd-st">● <span class="de">ausreichend</span><span class="en">sufficient</span></span></td></tr>
+              <tr><td>SP-7 <small><span class="de">Steuerplatine</span><span class="en">control board</span></small></td><td>B·Z</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td><span class="wd-st is-order">▲ <span class="de">3 nachbestellen</span><span class="en">reorder 3</span></span></td></tr>
+              <tr><td>SM-90 <small><span class="de">Schneidmesser</span><span class="en">cutting blade</span></small></td><td>B·X</td><td class="n">120</td><td class="n">20</td><td class="n">55</td><td><span class="wd-st">● <span class="de">ausreichend</span><span class="en">sufficient</span></span></td></tr>
+              <tr><td>LB-220 <small><span class="de">Lagerbuchse</span><span class="en">bearing bush</span></small></td><td>C·Z</td><td class="n">380</td><td class="n">10</td><td class="n">25</td><td><span class="wd-st is-over">▼ <span class="de">Überbestand abbauen</span><span class="en">reduce overstock</span></span></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pd" id="projekt-yoga" aria-labelledby="pd-yoga-t">
+    <button type="button" class="pd-close" aria-label="Schließen / Close">✕</button>
+    <div class="pd-inner">
+      <div class="kicker"><span class="de">Modul New Work · Konzept und Pitch</span><span class="en">New Work module · concept and pitch</span></div>
+      <h3 id="pd-yoga-t"><span class="de">Happy Yoga wird zum Dritten Ort</span><span class="en">Happy Yoga becomes a third place</span></h3>
+      <p class="pd-lead"><span class="de">Der Gegenentwurf zur Einsamkeit im Homeoffice: ein Ort für Konzentration und Gemeinschaft. Vormittags stehen die Räume eines Yogastudios meist leer, genau diese Zeit füllt das Konzept.</span><span class="en">The answer to working alone from home: a place for focus and community. A yoga studio’s rooms are usually empty in the morning, and that is exactly the time this concept fills.</span></p>
+
+      <h4><span class="de">Ein Tag am Dritten Ort</span><span class="en">A day at the third place</span></h4>
+      <div class="pd-day">
+        <div><span class="t">9:00 – 12:00</span><b><span class="de">Fokuszeit</span><span class="en">Focus time</span></b><p><span class="de">Ruhiger Coworking-Bereich mit gutem WLAN, Kaffee und Tee und einer klaren Leise-Zone. Nebeneinander arbeiten, aber nicht allein.</span><span class="en">A quiet coworking area with good Wi-Fi, coffee and tea and a clear quiet zone. Working side by side, but not alone.</span></p></div>
+        <div><span class="t">12:00 – 12:45</span><b><span class="de">Das Ritual</span><span class="en">The ritual</span></b><p><span class="de">Eine „bewegte Mittagspause“ als Herzstück, zum Beispiel eine zertifizierte Einheit gegen Stress oder für den Rücken. Sie macht aus Coworking eine Gemeinschaft.</span><span class="en">An “active lunch break” at the heart of the day, such as a certified session for stress or back health. It turns coworking into a community.</span></p></div>
+        <div><span class="t">13:00 – 16:00</span><b><span class="de">Verbindung</span><span class="en">Connection</span></b><p><span class="de">Gemeinsam essen, locker netzwerken, ein kurzer Skill-Share von zehn Minuten. Genau das, was das Homeoffice nicht bietet. Danach wieder Fokuszeit.</span><span class="en">Eating together, casual networking, a ten-minute skill share. Exactly what working from home lacks. Then back to focus time.</span></p></div>
+      </div>
+
+      <h4><span class="de">Geschäftsmodell</span><span class="en">Business model</span></h4>
+      <ul class="pd-list">
+        <li><span class="de">Flex-Pässe für Firmen, etwa „8 Tage Dritter Ort pro Monat“</span><span class="en">Flex passes for companies, such as “8 days at the third place per month”</span></li>
+        <li><span class="de">Der Sport-Anteil lässt sich über die steuerfreie Gesundheitsförderung von bis zu 600 € im Jahr finanzieren, Coworking kommt als Zusatz-Benefit dazu</span><span class="en">The exercise part can be funded through Germany’s tax-free health benefit of up to €600 a year, with coworking as an added benefit</span></li>
+        <li><span class="de">Tagestickets für spontane Besuche und eine Mitgliedschaft für Selbstständige aus der Umgebung</span><span class="en">Day tickets for spontaneous visits and a membership for local freelancers</span></li>
+        <li><span class="de">Zusatzangebot „bewegtes Meeting“: drei Minuten Atmung zum Start oder eine Dehnrunde statt Stand-up. So wird Happy Yoga zum New-Work-Partner statt nur zum Kursanbieter.</span><span class="en">Add-on “active meeting”: three minutes of breathing to start, or a stretch round instead of a stand-up. That makes Happy Yoga a New Work partner rather than just a class provider.</span></li>
+      </ul>
+
+      <h4><span class="de">Umsetzung in sechs Schritten</span><span class="en">Rollout in six steps</span></h4>
+      <ol class="pd-steps pd-steps-short">
+        <li><span class="de">Zielgruppe und Radius festlegen</span><span class="en">Define target group and radius</span></li>
+        <li><span class="de">Raum-Grundausstattung herrichten</span><span class="en">Set up the basic room kit</span></li>
+        <li><span class="de">Preise und Buchung aufsetzen</span><span class="en">Set up pricing and booking</span></li>
+        <li><span class="de">Klein testen statt umbauen, zuerst mit Freund:innen</span><span class="en">Test small instead of rebuilding, starting with friends</span></li>
+        <li><span class="de">Das Ritual fest verankern</span><span class="en">Anchor the ritual</span></li>
+        <li><span class="de">Sichtbar machen und messen</span><span class="en">Make it visible and measure</span></li>
+      </ol>
+    </div>
+  </dialog>
+</main>
+
+<!-- Nur im Design "Pipeline": dein Besuch als Live-Funnel -->
+<aside class="only-flow fl-hud" aria-hidden="true">
+  <div class="fl-hud-head"><i class="fl-live"></i><span>LIVE · <span class="de">Dein Besuch</span><span class="en">Your visit</span></span><b class="fl-time">00:00</b></div>
+  <ol class="fl-funnel">
+    <li data-step="top"><span class="de">Seite geöffnet</span><span class="en">Page opened</span></li>
+    <li data-step="ueber"><span class="de">Über mich gelesen</span><span class="en">About read</span></li>
+    <li data-step="projekte"><span class="de">Projekte angesehen</span><span class="en">Projects viewed</span></li>
+    <li data-step="kontakt"><span class="de">Kontakt erreicht</span><span class="en">Contact reached</span></li>
+    <li data-step="conv">Conversion</li>
+  </ol>
+  <div class="fl-hud-foot"><span><span class="de">Scrolltiefe</span><span class="en">Scroll depth</span></span><b class="fl-depth">0 %</b></div>
+</aside>
+<div class="only-flow fl-toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Johannes Frisch · <span class="t-term"><span class="de">gerendert in ASCII</span><span class="en">rendered in ASCII</span></span><span class="t-swiss"><span class="de">gesetzt im Raster</span><span class="en">set on a grid</span></span><span class="t-riso"><span class="de">gedruckt in zwei Farben</span><span class="en">printed in two inks</span></span><span class="t-mag"><span class="de">gesetzt wie ein Magazin</span><span class="en">set like a magazine</span></span><span class="t-topo"><span class="de">gezeichnet als Wanderkarte</span><span class="en">drawn as a hiking map</span></span><span class="t-retro"><span class="de">läuft mit 640 KB Arbeitsspeicher</span><span class="en">runs on 640 KB of memory</span></span></span>
+    <span class="foot-links"><a href="impressum.html" style="color:inherit">Impressum</a> · <a href="datenschutz.html" style="color:inherit"><span class="de">Datenschutz</span><span class="en">Privacy</span></a> · <a href="#top" style="color:inherit"><span class="de">nach oben</span><span class="en">back to top</span> ↑</a></span>
+  </div>
+</footer>
+
+<script src="js/ascii.js" defer></script>
+<script src="js/summit.js" defer></script>
+<script src="js/ads.js" defer></script>
+<script src="js/riso.js" defer></script>
+<script src="js/bouquet.js" defer></script>
+<script src="js/tavern.js" defer></script>
+<script src="js/gallery.js" defer></script>
+<script src="js/topo.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/retro.js" defer></script>
+<!-- Pipeline stillgelegt: js/flow.js, js/flow-particles.js, js/flow-fx.js werden nicht geladen (siehe Hinweis im <head>) -->
+</body>
+</html>

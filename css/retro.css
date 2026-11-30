@@ -1,0 +1,357 @@
+/* retro.css – Design "Retro": die Seite als PC-Desktop um 1995.
+   Türkiser Desktop, jeder Abschnitt ist ein graues Fenster mit blauer Titelleiste und 3D-Kanten,
+   die Kopfzeile wird zur Taskleiste unten, das Logo zum Start-Knopf. Eigene Gestaltung, keine echten Marken.
+   Systemschriften ohne Kantenglättung (Tahoma/Verdana), Überschrift im Stil alter Schrift-Effekte.
+   Greift nur bei <html data-design="retro">; Uhr, Startmenü und Fensterknöpfe kommen aus js/retro.js. */
+
+.only-retro { display: none; }
+
+html:root[data-design="retro"] {
+  --bg: #008080;          /* Desktop */
+  --surface: #c0c0c0;     /* Fenstergrau */
+  --ink: #000000;
+  --muted: #404040;
+  --line: #808080;
+  --accent: #000080;      /* Titelleisten-Blau */
+  --accent-2: #800000;
+  --screen: #000000;
+  --f-display: Tahoma, Verdana, "Segoe UI", sans-serif;
+  --f-body: Tahoma, Verdana, "Segoe UI", sans-serif;
+  --f-mono: "Courier New", Courier, monospace;
+  --radius: 0;
+  /* 3D-Kanten */
+  --raised: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --sunken: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  --field: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  --title: linear-gradient(90deg, #000080, #1084d0);
+  scroll-padding-top: 12px;
+  color-scheme: light;
+}
+html[data-design="retro"] body {
+  background: #008080; color: var(--ink); font-size: 14px; line-height: 1.5;
+  -webkit-font-smoothing: none; -moz-osx-font-smoothing: unset;
+  padding-bottom: 46px; /* Platz für die Taskleiste */
+}
+html[data-design="retro"] ::selection { background: #000080; color: #fff; }
+html[data-design="retro"] a { color: #0000ee; }
+html[data-design="retro"] .only-retro { display: block; }
+
+/* Scrollbalken im alten Stil */
+html[data-design="retro"] { scrollbar-color: #c0c0c0 #dfdfdf; }
+html[data-design="retro"] ::-webkit-scrollbar { width: 16px; height: 16px; }
+html[data-design="retro"] ::-webkit-scrollbar-track { background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px; }
+html[data-design="retro"] ::-webkit-scrollbar-thumb { background: #c0c0c0; box-shadow: var(--raised); }
+html[data-design="retro"] ::-webkit-scrollbar-button:single-button { display: block; height: 16px; background: #c0c0c0; box-shadow: var(--raised); }
+
+/* Anteile anderer Designs aus, eigene an */
+html[data-design="retro"] .t-term,
+html[data-design="retro"] .prompt,
+html[data-design="retro"] .cursor,
+html[data-design="retro"] .portrait-meta,
+html[data-design="retro"] nav.links a::before { display: none; }
+html[data-design="retro"] .t-retro { display: inline; }
+
+/* ---------- Taskleiste (die Kopfzeile, unten festgemacht) ---------- */
+html[data-design="retro"] header.top {
+  position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 40;
+  background: #c0c0c0; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: inset 0 1px #dfdfdf, inset 0 2px #ffffff;
+}
+html[data-design="retro"] header.top .wrap { max-width: none; padding: 4px 4px 3px; gap: 4px; }
+html[data-design="retro"] .logo {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 5px; color: #000; text-decoration: none;
+  font-weight: 700; font-size: 14px; background: #c0c0c0; box-shadow: var(--raised); white-space: nowrap;
+}
+html[data-design="retro"] .logo::before {
+  content: "JF"; display: inline-grid; place-items: center; width: 18px; height: 16px; font-size: 9px; font-weight: 700; letter-spacing: -.5px;
+  color: #fff; background: linear-gradient(135deg, #d40000 0 50%, #008000 50% 100%); box-shadow: 1px 1px 0 #000;
+}
+html[data-design="retro"] .logo[aria-expanded="true"],
+html[data-design="retro"] .logo:active { box-shadow: var(--sunken); padding: 4px 7px 2px 6px; }
+html[data-design="retro"] .logo .t-name { display: none; }
+html[data-design="retro"] nav.links { flex: 1; justify-content: flex-start; gap: 3px; font-family: var(--f-body); font-size: 12px; margin-left: 4px; }
+html[data-design="retro"] nav.links a {
+  color: #000; text-decoration: none; padding: 4px 10px; min-width: 110px; background: #c0c0c0; box-shadow: var(--raised);
+}
+html[data-design="retro"] nav.links a[aria-current="true"] {
+  box-shadow: var(--sunken); font-weight: 700;
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+}
+/* Infobereich rechts: Designs, Sprache, Uhr */
+html[data-design="retro"] .switch,
+html[data-design="retro"] .lang { border: 0; border-radius: 0; background: #c0c0c0; box-shadow: var(--field); padding: 2px; font-family: var(--f-body); font-size: 11px; }
+html[data-design="retro"] .switch button,
+html[data-design="retro"] .lang button { color: #000; padding: 2px 6px; }
+html[data-design="retro"] .switch button[aria-pressed="true"],
+html[data-design="retro"] .lang button[aria-pressed="true"] { background: #000080; color: #fff; }
+html[data-design="retro"] .tray-clock { display: inline-block; padding: 4px 10px; font-size: 12px; box-shadow: var(--field); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---------- Fenster ---------- */
+html[data-design="retro"] main { padding-top: 18px; }
+html[data-design="retro"] section.block,
+html[data-design="retro"] .hero { padding-block: 14px; border: 0; }
+html[data-design="retro"] section.block > .wrap,
+html[data-design="retro"] .hero > .wrap {
+  position: relative; background: #c0c0c0; box-shadow: var(--raised), 4px 4px 0 rgba(0, 0, 0, .35); padding: 3px 16px 18px;
+  max-width: 1100px;
+}
+/* Titelleiste: der Abschnittskopf; nur die oberen 24 px sind blau, der Untertitel steht darunter */
+html[data-design="retro"] .sec-head {
+  position: relative; align-items: center; gap: 6px; margin: 0 -13px 16px; padding: 0 70px 0 6px; min-height: 24px;
+  background: var(--title) top left / 100% 24px no-repeat;
+}
+html[data-design="retro"] .sec-head .cmt {
+  order: -1; align-self: flex-start; margin-top: 5px; font-size: 0; width: 12px; height: 14px; flex-shrink: 0;
+  background: #ffffd0; box-shadow: inset -1px -1px #808080, inset 1px 1px #fff; /* kleines Dokument-Symbol */
+}
+html[data-design="retro"] h2 { color: #fff; font-family: var(--f-body); font-weight: 700; font-size: 13px; letter-spacing: 0; line-height: 24px; }
+html[data-design="retro"] .sec-head h2::after { content: ".exe"; font-weight: 400; opacity: .85; }
+html[data-design="retro"] .sec-head .sub { color: #000; font-size: 13px; margin: 8px 6px 0; max-width: none; }
+html[data-design="retro"] section.is-min > .wrap > :not(.sec-head):not(.win-btns) { display: none; }
+html[data-design="retro"] section.is-min .sec-head { margin-bottom: 0; }
+html[data-design="retro"] section.is-max > .wrap { max-width: none; margin-inline: 8px; }
+/* Hero-Fenster: Titelleiste und Menüleiste per Pseudo-Element */
+html[data-design="retro"] .hero > .wrap { gap: 18px 32px; }
+html[data-design="retro"] .hero > .wrap::before {
+  content: "willkommen.exe"; grid-column: 1 / -1; order: -9; margin: 0 -13px; padding: 0 8px; height: 24px; line-height: 24px;
+  color: #fff; font-weight: 700; font-size: 13px; background: var(--title);
+}
+html[lang="en"][data-design="retro"] .hero > .wrap::before { content: "welcome.exe"; }
+html[data-design="retro"] .hero > .wrap::after {
+  content: "Datei   Bearbeiten   Ansicht   ?"; grid-column: 1 / -1; order: -8; margin: -14px -13px 0; padding: 3px 8px;
+  font-size: 13px; border-bottom: 1px solid #808080; box-shadow: 0 1px #fff; white-space: pre;
+}
+html[lang="en"][data-design="retro"] .hero > .wrap::after { content: "File   Edit   View   ?"; }
+.win-btns, .tray-clock { display: none; }
+html[data-design="retro"] .win-btns { display: flex; }
+.win-btns { position: absolute; right: 3px; top: 4px; gap: 2px; z-index: 2; }
+.win-btns button {
+  all: unset; box-sizing: border-box; width: 18px; height: 16px; display: grid; place-items: center; cursor: pointer;
+  background: #c0c0c0; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  font: 700 10px/1 Tahoma, Verdana, sans-serif; color: #000;
+}
+.win-btns button:last-child { margin-left: 2px; }
+.win-btns button:active { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080; }
+.win-btns button:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+html[data-design="retro"] .hero .win-btns { top: 7px; right: 7px; }
+
+/* ---------- Hero ---------- */
+html[data-design="retro"] h1 {
+  font-family: "Arial Black", "Arial Bold", Gadget, Impact, sans-serif; font-weight: 900; letter-spacing: -.01em; line-height: .95;
+  font-size: clamp(48px, 8vw, 104px); margin: 6px 0 18px;
+  background: linear-gradient(180deg, #ffe600 0%, #ff8a00 45%, #e4003a 75%, #7a0099 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(3px 3px 0 #000080) drop-shadow(1px 1px 0 #000);
+  transform: skewX(-6deg); transform-origin: left;
+}
+html[data-design="retro"] .hero .lead { font-size: 17px; max-width: 40ch; }
+html[data-design="retro"] .hero .lead em { color: #000080; font-weight: 700; }
+html[data-design="retro"] .hero .seeking { border-left: 0; padding: 8px 10px 8px 36px; background: #ffffe1; box-shadow: inset 0 0 0 1px #000; position: relative; font-size: 13px; color: #000; }
+html[data-design="retro"] .hero .seeking::before {
+  content: "i"; position: absolute; left: 9px; top: 8px; width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center; background: #0000c0; color: #fff; font: italic 700 13px/1 Georgia, serif;
+}
+/* Knöpfe */
+html[data-design="retro"] .btn,
+html[data-design="retro"] .tv-play,
+html[data-design="retro"] .gp-link,
+html[data-design="retro"] .contact-link,
+html[data-design="retro"] .copy-btn,
+html[data-design="retro"] .ascii-toggle {
+  border: 0; border-radius: 0; background: #c0c0c0; color: #000; box-shadow: var(--raised); font-family: var(--f-body);
+  font-size: 13px; font-weight: 400; text-decoration: none; text-shadow: none; transform: none;
+}
+html[data-design="retro"] .btn { padding: 7px 18px; }
+html[data-design="retro"] .btn:first-child { box-shadow: inset 0 0 0 1px #000, var(--raised); font-weight: 700; }
+html[data-design="retro"] .btn:hover,
+html[data-design="retro"] .btn.ghost:hover,
+html[data-design="retro"] .tv-play:hover,
+html[data-design="retro"] .gp-link:hover,
+html[data-design="retro"] .contact-link:hover,
+html[data-design="retro"] .copy-btn:hover { transform: none; background: #c0c0c0; border-color: transparent; color: #000; }
+html[data-design="retro"] .btn:active,
+html[data-design="retro"] .tv-play:active,
+html[data-design="retro"] .gp-link:active,
+html[data-design="retro"] .contact-link:active,
+html[data-design="retro"] .copy-btn:active,
+html[data-design="retro"] .ascii-toggle:active { box-shadow: var(--sunken); }
+html[data-design="retro"] .btn:focus-visible,
+html[data-design="retro"] .contact-link:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+/* Fakten als Statusleiste */
+html[data-design="retro"] .facts { gap: 3px; font-family: var(--f-body); font-size: 12px; }
+html[data-design="retro"] .facts > span { border: 0; border-radius: 0; background: #c0c0c0; color: #000; box-shadow: var(--field); padding: 3px 8px; }
+html[data-design="retro"] .facts > span span { border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0; color: inherit; }
+/* Porträt im eingelassenen Rahmen */
+html[data-design="retro"] .portrait { border: 0; border-radius: 0; background: #000; box-shadow: var(--sunken); }
+html[data-design="retro"] .ascii-frame { border-radius: 0; }
+
+/* ---------- Über mich ---------- */
+html[data-design="retro"] .about-text p:first-child { font-family: var(--f-body); font-weight: 700; font-size: clamp(19px, 2vw, 24px); letter-spacing: 0; color: #000080; }
+html[data-design="retro"] .about-text p { font-size: 14px; }
+/* Profil als Texteditor */
+html[data-design="retro"] .profile { border: 0; border-radius: 0; background: #c0c0c0; box-shadow: var(--raised); padding: 3px; color: #000; }
+html[data-design="retro"] .profile-bar { background: var(--title); padding: 3px 6px; border: 0; border-radius: 0; }
+html[data-design="retro"] .profile-bar i { display: none; }
+html[data-design="retro"] .profile-bar span { color: #fff; font-family: var(--f-body); font-weight: 700; font-size: 12px; }
+html[data-design="retro"] .profile-bar span::after { content: " – Editor"; font-weight: 400; }
+html[data-design="retro"] .profile dl { margin: 3px 0 0; padding: 10px 12px; background: #fff; box-shadow: var(--field); font-family: var(--f-mono); font-size: 13px; }
+html[data-design="retro"] .profile dt,
+html[data-design="retro"] .profile dd { color: #000; }
+html[data-design="retro"] .profile dd b { color: #000080; }
+/* Säulen und Karten als Gruppenkästen mit eingeritztem Rand */
+html[data-design="retro"] .pillar,
+html[data-design="retro"] .card,
+html[data-design="retro"] .auto {
+  border: 0; border-radius: 0; background: transparent; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, 1px 1px #fff, -1px -1px #808080;
+  padding: 18px 14px 14px; position: relative; transform: none;
+}
+html[data-design="retro"] .pillar:hover,
+html[data-design="retro"] .card:hover { transform: none; border-color: transparent; }
+html[data-design="retro"] .pillar .no,
+html[data-design="retro"] .auto .kicker { position: absolute; top: -9px; left: 10px; padding: 0 4px; background: #c0c0c0; color: #000; font-family: var(--f-body); font-size: 12px; text-transform: none; letter-spacing: 0; }
+html[data-design="retro"] .pillar h3,
+html[data-design="retro"] .card h4 { font-family: var(--f-body); font-size: 16px; font-weight: 700; color: #000; letter-spacing: 0; }
+html[data-design="retro"] .pillar p,
+html[data-design="retro"] .card p { color: #000; font-size: 13px; }
+html[data-design="retro"] .chips { gap: 4px; }
+html[data-design="retro"] .chips li { border: 0; border-radius: 0; background: #c0c0c0; box-shadow: var(--raised); padding: 2px 8px; font-size: 12px; }
+html[data-design="retro"] .chips-links a { color: #000; text-decoration: none; }
+html[data-design="retro"] .chips-hint { color: #000; font-size: 12px; }
+html[data-design="retro"] .card pre { color: #000080; }
+html[data-design="retro"] .card-more { color: #0000ee; }
+
+/* ---------- Projekte: Programmfenster im Fenster ---------- */
+html[data-design="retro"] .gp,
+html[data-design="retro"] .tavern { border: 0; border-radius: 0; background: #c0c0c0; color: #000; box-shadow: var(--raised); }
+html[data-design="retro"] .gp-sky { border-bottom: 0; box-shadow: var(--sunken); margin: 3px; padding: 2px; }
+html[data-design="retro"] .tv-sky { border-bottom: 0; box-shadow: var(--sunken); padding: 2px; margin: -27px -27px 24px; }
+html[data-design="retro"] .gp h3,
+html[data-design="retro"] .tavern h3 {
+  font-family: "Arial Black", "Arial Bold", Impact, sans-serif; font-weight: 900; color: #000080; text-shadow: 2px 2px 0 #fff; letter-spacing: -.01em;
+}
+html[data-design="retro"] .gp-kick,
+html[data-design="retro"] .tv-kick { color: #000; font-family: var(--f-body); font-size: 12px; letter-spacing: 0; }
+html[data-design="retro"] .gp-claim,
+html[data-design="retro"] .tavern h4 { color: #800000; font-family: var(--f-body); }
+html[data-design="retro"] .gp p,
+html[data-design="retro"] .gp-list,
+html[data-design="retro"] .gp-web-sub,
+html[data-design="retro"] .gp-web h4,
+html[data-design="retro"] .gp-app h4,
+html[data-design="retro"] .gp-logo figcaption,
+html[data-design="retro"] .gp-shots figcaption,
+html[data-design="retro"] .gp-phones figcaption,
+html[data-design="retro"] .gp-video figcaption,
+html[data-design="retro"] .tavern p,
+html[data-design="retro"] .tv-list,
+html[data-design="retro"] .tv-renders-cap { color: #000 !important; }
+html[data-design="retro"] .gp-list li::marker,
+html[data-design="retro"] .tv-list li::marker { color: #000080; }
+html[data-design="retro"] .status::before { background: #008000; box-shadow: none; }
+html[data-design="retro"] .gp-link { padding: 6px 14px; }
+html[data-design="retro"] .browser,
+html[data-design="retro"] .phone { border: 0; border-radius: 0; background: #c0c0c0; box-shadow: var(--raised); padding: 3px; }
+html[data-design="retro"] .browser-bar { background: var(--title); color: #fff; border-radius: 0; }
+html[data-design="retro"] .browser-bar i { background: #c0c0c0; border-radius: 0; box-shadow: var(--raised); }
+html[data-design="retro"] .browser-bar span { background: #fff; color: #000; border-radius: 0; box-shadow: var(--field); }
+html[data-design="retro"] .gp-shots img,
+html[data-design="retro"] .gp-phones img,
+html[data-design="retro"] .tv-renders img,
+html[data-design="retro"] .gp-video video { border: 0; border-radius: 0; box-shadow: var(--sunken); padding: 2px; background: #fff; }
+html[data-design="retro"] .phone img { border-radius: 0; }
+html[data-design="retro"] .gp-logo > .ascii-frame { box-shadow: var(--sunken); border-radius: 0; }
+html[data-design="retro"] .tv-cover { border: 0; border-radius: 0; transform: none; box-shadow: var(--sunken); background: #000; }
+html[data-design="retro"] .tv-chips > span { background: #c0c0c0; color: #000; border: 0; border-radius: 0; box-shadow: var(--field); }
+html[data-design="retro"] .tv-play { padding: 7px 16px; }
+html[data-design="retro"] .tv-cards img { border-radius: 0; box-shadow: 2px 2px 0 #000; }
+
+/* ---------- Werdegang ---------- */
+html[data-design="retro"] .timeline { border-left: 2px dotted #000080; }
+html[data-design="retro"] .timeline > li::before { border-radius: 0; background: #c0c0c0; border: 0; box-shadow: var(--raised); width: 12px; height: 12px; left: -7px; }
+html[data-design="retro"] .timeline > li.now::before { background: #000080; box-shadow: var(--sunken); }
+html[data-design="retro"] .timeline h3 { font-family: var(--f-body); font-size: 17px; color: #000; }
+html[data-design="retro"] .when { color: #000080; font-family: var(--f-body); font-weight: 700; font-size: 12px; }
+html[data-design="retro"] .before-after > div { background: #fff; border-radius: 0; box-shadow: var(--field); }
+html[data-design="retro"] .before-after h5,
+html[data-design="retro"] .before-after > div + div h5 { color: #000080; }
+html[data-design="retro"] .flow { color: #000080; background: #fff; box-shadow: var(--field); padding: 6px 8px; }
+html[data-design="retro"] .steps li::before { color: #000080; }
+html[data-design="retro"] .extra h4 { color: #000080; font-family: var(--f-body); }
+html[data-design="retro"] .extra li { border-left: 2px solid #808080; }
+html[data-design="retro"] .extra li b { color: #000; }
+
+/* ASCII-Flächen als eingelassene Bildschirme */
+html[data-design="retro"] .stage { border-radius: 0; box-shadow: var(--sunken); padding: 2px; background: #000; border: 0; }
+html[data-design="retro"] .stage-cap { color: #000; font-family: var(--f-body); font-size: 12px; }
+html[data-design="retro"] .gp-sky .cap,
+html[data-design="retro"] .tv-sky .cap { color: #c0c0c0; font-family: var(--f-mono); }
+
+/* ---------- Kontakt und Fuß ---------- */
+html[data-design="retro"] .contact-box { background: transparent; border: 0; box-shadow: none; }
+html[data-design="retro"] .contact-box p { color: #000; font-size: 15px; }
+html[data-design="retro"] .contact-link { padding: 6px 12px; }
+html[data-design="retro"] .contact-link .k { color: #000080; font-weight: 700; }
+html[data-design="retro"] .copy-btn { padding: 6px 12px; }
+html[data-design="retro"] footer { border: 0; color: #fff; font-size: 12px; text-shadow: 1px 1px 0 #000; }
+html[data-design="retro"] footer a { color: #fff; }
+
+/* ---------- Projekt-Dialoge als Fenster ---------- */
+html[data-design="retro"] dialog.pd { border: 0; border-radius: 0; background: #c0c0c0; color: #000; box-shadow: var(--raised), 6px 6px 0 rgba(0, 0, 0, .4); padding-top: 26px; }
+html[data-design="retro"] dialog.pd::before { content: ""; position: absolute; left: 3px; right: 3px; top: 3px; height: 20px; background: var(--title); }
+html[data-design="retro"] .pd-close { border: 0; border-radius: 0; background: #c0c0c0; color: #000; box-shadow: var(--raised); width: 20px; height: 18px; top: 4px; right: 6px; font-size: 11px; z-index: 2; }
+html[data-design="retro"] .pd h2,
+html[data-design="retro"] .pd h3 { color: #000080; }
+html[data-design="retro"] .pd p,
+html[data-design="retro"] .pd li { color: #000; }
+html[data-design="retro"] dialog.pd::backdrop { background: rgba(0, 64, 64, .55); }
+
+/* ---------- Startmenü, Fehlerfenster, Boot-Bildschirm ---------- */
+.rt-menu {
+  position: fixed; left: 4px; bottom: 40px; z-index: 60; display: flex; min-width: 230px;
+  background: #c0c0c0; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf, 3px 3px 0 rgba(0, 0, 0, .35);
+  padding: 3px; font: 13px/1.2 Tahoma, Verdana, sans-serif; color: #000;
+}
+.rt-menu[hidden] { display: none; }
+.rt-band { width: 26px; background: linear-gradient(0deg, #000080, #1084d0); color: #c0c0c0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 15px/26px Tahoma, Verdana, sans-serif; padding: 8px 0; white-space: nowrap; }
+.rt-band b { color: #fff; }
+.rt-items { list-style: none; margin: 0; padding: 2px 0; flex: 1; }
+.rt-items a,
+.rt-items button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 14px 6px 8px; cursor: pointer; }
+html[data-design="retro"] .rt-items a { color: #000; }
+.rt-items a:hover,
+.rt-items button:hover,
+.rt-items a:focus-visible,
+.rt-items button:focus-visible,
+html[data-design="retro"] .rt-items a:hover,
+html[data-design="retro"] .rt-items a:focus-visible { background: #000080; color: #fff; }
+.rt-items .ico { width: 22px; height: 22px; display: inline-grid; place-items: center; font-size: 15px; }
+.rt-items hr { border: 0; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 3px 2px; }
+.rt-alert {
+  position: fixed; left: 50%; top: 40%; z-index: 70; translate: -50% -50%; width: min(360px, calc(100vw - 24px));
+  background: #c0c0c0; padding: 3px; font: 13px/1.4 Tahoma, Verdana, sans-serif; color: #000;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf, 4px 4px 0 rgba(0, 0, 0, .4);
+}
+.rt-alert[hidden] { display: none; }
+.rt-alert-bar { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: 700; padding: 3px 6px; }
+.rt-alert-body { display: flex; gap: 14px; align-items: flex-start; padding: 16px 14px 10px; }
+.rt-alert-body i { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #d40000; color: #fff; display: grid; place-items: center; font: 700 20px/1 Tahoma, sans-serif; font-style: normal; box-shadow: 1px 1px 0 #000; }
+.rt-alert-ok { display: block; margin: 4px auto 10px; min-width: 76px; padding: 5px 12px; border: 0; background: #c0c0c0; font: 13px Tahoma, Verdana, sans-serif; box-shadow: inset 0 0 0 1px #000, inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; cursor: pointer; }
+.rt-alert-ok:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+.rt-boot { position: fixed; inset: 0; z-index: 1000; background: #000; color: #c0c0c0; font: 15px/1.5 "Courier New", Courier, monospace; padding: 24px; white-space: pre-wrap; }
+.rt-boot b { color: #fff; }
+
+/* ---------- Handy ---------- */
+@media (max-width: 860px) {
+  html[data-design="retro"] section.block > .wrap,
+  html[data-design="retro"] .hero > .wrap { margin-inline: 8px; padding-inline: 12px; }
+  html[data-design="retro"] .sec-head,
+  html[data-design="retro"] .hero > .wrap::before,
+  html[data-design="retro"] .hero > .wrap::after { margin-inline: -9px; }
+  html[data-design="retro"] .tv-sky { margin: -17px -17px 18px; }
+}
+@media (max-width: 560px) {
+  html[data-design="retro"] body { padding-bottom: 96px; }
+  html[data-design="retro"] .tray-clock { display: none; }
+  .rt-menu { bottom: 92px; }
+}
+@media (prefers-reduced-motion: reduce) { .rt-boot { display: none; } }

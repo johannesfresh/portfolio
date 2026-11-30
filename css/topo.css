@@ -1,0 +1,230 @@
+/* topo.css – Design "Karte": die Seite als Wanderkarte.
+   Kartenpapier mit Höhenlinien (aus js/topo.js), Waldgrün als Fläche, Wegmarkierung Rot-Weiß-Rot als einziger Akzent.
+   Jeder Abschnitt ist ein Wegpunkt mit Höhenangabe, vom Tal (oben) zum Gipfel (Kontakt).
+   Schrift: Barlow Condensed wie Kartenbeschriftung, IBM Plex Sans für den Text. Greift nur bei <html data-design="topo">. */
+html:root[data-design="topo"] {
+  --bg: #f2eee1;          /* Kartenpapier */
+  --surface: #e8e1cc;     /* Legendenkasten */
+  --ink: #26281f;
+  --muted: #5d5c4f;
+  --line: #cfc5a8;
+  --accent: #2f6448;      /* Waldgrün */
+  --accent-2: #c42f27;    /* Wegmarkierung Rot */
+  --contour: #b98a5a;     /* Höhenlinien Braun */
+  --forest: #1f3d2e;
+  --screen: #1f3d2e;
+  --f-display: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --radius: 4px;
+  --trail: linear-gradient(180deg, var(--accent-2) 0 33%, #fff 33% 67%, var(--accent-2) 67% 100%);
+  color-scheme: light;
+}
+html[data-design="topo"] body {
+  background-color: var(--bg);
+  background-image: var(--topo-tile, none);
+  background-size: var(--topo-size, 900px) var(--topo-size, 900px);
+  padding-bottom: 42px; /* Platz für das Höhenprofil */
+}
+
+/* Terminal-Anteile aus, Karten-Anteile an */
+html[data-design="topo"] .t-term,
+html[data-design="topo"] .prompt,
+html[data-design="topo"] .cursor,
+html[data-design="topo"] .sec-head .cmt,
+html[data-design="topo"] .portrait-meta,
+html[data-design="topo"] .ascii-toggle,
+html[data-design="topo"] .card pre,
+html[data-design="topo"] .profile-bar,
+html[data-design="topo"] nav.links a::before { display: none; }
+html[data-design="topo"] .logo .t-name,
+html[data-design="topo"] .t-topo { display: inline; }
+
+/* Kartenbeschriftung: schmale Versalien */
+html[data-design="topo"] .kicker,
+html[data-design="topo"] .gp-kick,
+html[data-design="topo"] .tv-kick,
+html[data-design="topo"] .pillar .no,
+html[data-design="topo"] .when,
+html[data-design="topo"] .extra h4,
+html[data-design="topo"] .profile dt {
+  font-family: var(--f-label); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+html[data-design="topo"] h1,
+html[data-design="topo"] h2,
+html[data-design="topo"] h3 { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; }
+
+/* Kopf: Kartenrand */
+html[data-design="topo"] header.top { background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 2px solid var(--ink); }
+html[data-design="topo"] .logo { font-family: var(--f-display); font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); white-space: nowrap; }
+html[data-design="topo"] .logo b { color: var(--accent-2); font-weight: 700; }
+html[data-design="topo"] nav.links { font-family: var(--f-label); font-size: 15px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+html[data-design="topo"] nav.links a { color: var(--ink); }
+html[data-design="topo"] nav.links a:hover { color: var(--accent-2); }
+html[data-design="topo"] .lang,
+html[data-design="topo"] .switch { border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--bg); font-family: var(--f-label); font-weight: 600; }
+html[data-design="topo"] .lang button,
+html[data-design="topo"] .switch button { color: var(--ink); }
+html[data-design="topo"] .lang button[aria-pressed="true"],
+html[data-design="topo"] .switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* Start: Talort mit Koordinaten */
+html[data-design="topo"] .hero .wrap > div:first-child::before {
+  content: "Start · 50°15′ N · 10°57′ O · 312 m"; display: inline-block; margin-bottom: 18px; padding: 4px 10px;
+  font-family: var(--f-label); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  background: var(--bg); border: 1.5px solid var(--ink); border-radius: var(--radius);
+}
+html[data-design="topo"][lang="en"] .hero .wrap > div:first-child::before { content: "Start · 50°15′ N · 10°57′ E · 312 m"; }
+html[data-design="topo"] h1 { font-size: clamp(66px, 11vw, 150px); line-height: .86; letter-spacing: -.005em; margin: 0 0 24px; color: var(--forest); text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); }
+html[data-design="topo"] h2 { font-size: clamp(42px, 6vw, 76px); line-height: .92; color: var(--forest); text-shadow: 0 0 14px var(--bg), 0 0 5px var(--bg); }
+/* Fließtext auf den Höhenlinien bekommt einen Papierhof, damit er lesbar bleibt */
+html[data-design="topo"] .hero .lead,
+html[data-design="topo"] .hero .seeking,
+html[data-design="topo"] .about-text p,
+html[data-design="topo"] .sec-head .sub,
+html[data-design="topo"] .contact-box p { background: color-mix(in srgb, var(--bg) 88%, transparent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--bg) 88%, transparent); border-radius: 2px; }
+html[data-design="topo"] .hero .lead { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.4; max-width: 34ch; }
+html[data-design="topo"] .hero .lead em { font-style: normal; font-weight: 600; color: var(--accent); }
+html[data-design="topo"] .hero .seeking { border: 0; border-left: 4px solid var(--accent-2); padding: 2px 0 2px 12px; }
+html[data-design="topo"] .btn { border-radius: var(--radius); border: 1.5px solid var(--accent); background: var(--accent); color: #fff; font-family: var(--f-label); font-size: 17px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; box-shadow: none; }
+html[data-design="topo"] .btn.ghost { background: var(--bg); color: var(--ink); border-color: var(--ink); }
+html[data-design="topo"] .btn:hover,
+html[data-design="topo"] .btn.ghost:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; transform: none; box-shadow: none; }
+html[data-design="topo"] .facts span { border: 1px solid var(--ink); border-radius: var(--radius); background: var(--bg); color: var(--ink); font-size: 13px; }
+
+/* Fotos: echt, im Kartenrahmen */
+html[data-design="topo"] .ascii-frame > canvas { display: none !important; }
+html[data-design="topo"] .ascii-frame { background: var(--surface); }
+/* Freigestelltes Porträt steht auf einem Stück Karte */
+html[data-design="topo"] .portrait { border-radius: 0; box-shadow: 6px 6px 0 var(--forest); cursor: default; border: 2px solid var(--ink); background: var(--surface) var(--topo-tile, none) center / var(--topo-size, 900px); }
+
+/* Wegpunkte: Markierung Rot-Weiß-Rot, Nummer und Höhe */
+html[data-design="topo"] section.block { border-top: 0; }
+html[data-design="topo"] .sec-head { align-items: center; margin-bottom: 40px; }
+html[data-design="topo"] .sec-head::before {
+  flex-basis: 100%; font-family: var(--f-label); font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink); padding-left: 38px; min-height: 22px; line-height: 22px;
+  background: var(--trail) left center / 26px 22px no-repeat;
+}
+html[data-design="topo"] #ueber .sec-head::before { content: "Wegpunkt 1 · 640 m"; }
+html[data-design="topo"] #projekte .sec-head::before { content: "Wegpunkt 2 · 1.180 m"; }
+html[data-design="topo"] #werdegang .sec-head::before { content: "Wegpunkt 3 · 1.760 m"; }
+html[data-design="topo"] #kontakt .sec-head::before { content: "Gipfel · 2.412 m"; }
+html[data-design="topo"][lang="en"] #ueber .sec-head::before { content: "Waypoint 1 · 640 m"; }
+html[data-design="topo"][lang="en"] #projekte .sec-head::before { content: "Waypoint 2 · 1,180 m"; }
+html[data-design="topo"][lang="en"] #werdegang .sec-head::before { content: "Waypoint 3 · 1,760 m"; }
+html[data-design="topo"][lang="en"] #kontakt .sec-head::before { content: "Summit · 2,412 m"; }
+html[data-design="topo"] .sec-head .sub { font-size: 17px; color: var(--ink); }
+
+/* Über mich: Legendenkasten */
+html[data-design="topo"] .about-text p { font-size: 17.5px; }
+html[data-design="topo"] .profile { background: var(--bg); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--contour); font-family: var(--f-body); }
+html[data-design="topo"] .profile::before { content: "Legende"; display: block; padding: 12px 18px 0; font-family: var(--f-label); font-size: 20px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+html[data-design="topo"][lang="en"] .profile::before { content: "Legend"; }
+html[data-design="topo"] .profile dt { color: var(--muted); font-size: 13px; }
+html[data-design="topo"] .profile dt::after { content: ""; }
+html[data-design="topo"] .profile dd { color: var(--ink); }
+html[data-design="topo"] .profile dd b { color: var(--accent-2); }
+html[data-design="topo"] .pillar,
+html[data-design="topo"] .card,
+html[data-design="topo"] .auto { background: color-mix(in srgb, var(--bg) 95%, transparent); border: 1.5px solid var(--ink); border-radius: var(--radius); box-shadow: none; }
+html[data-design="topo"] .pillar:hover,
+html[data-design="topo"] .card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); border-color: var(--ink); }
+html[data-design="topo"] .pillar .no,
+html[data-design="topo"] .card .kicker { color: var(--accent-2); }
+html[data-design="topo"] .pillar h3 { font-size: 30px; margin: 6px 0 8px; color: var(--forest); }
+html[data-design="topo"] .card h4 { font-family: var(--f-display); font-weight: 700; font-size: 26px; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; color: var(--forest); }
+html[data-design="topo"] .chips li { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+
+/* GipfelPfad: ein Waldstück auf der Karte */
+html[data-design="topo"] .gp { background: var(--forest); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--contour); color: #f2eee1; }
+html[data-design="topo"] .gp h3 { font-size: clamp(48px, 6.6vw, 84px); color: #f2eee1; }
+html[data-design="topo"] .gp h4,
+html[data-design="topo"] .gp-web h4 { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: 26px; color: #f2eee1; }
+html[data-design="topo"] .gp-kick { color: #f0b39a; }
+html[data-design="topo"] .gp-claim { font-family: var(--f-display); font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.05; text-transform: uppercase; color: #f2eee1 !important; }
+html[data-design="topo"] .gp-list li::marker { color: #f0b39a; }
+html[data-design="topo"] .status::before { background: #f0b39a; box-shadow: none; }
+html[data-design="topo"] .gp-sky { background: var(--forest); border-bottom: 2px solid var(--ink); }
+html[data-design="topo"] .gp-sky .cap { color: #f2eee1; font-family: var(--f-label); letter-spacing: .1em; text-transform: uppercase; }
+html[data-design="topo"] .browser,
+html[data-design="topo"] .phone { border: 1.5px solid #f2eee1; border-radius: var(--radius); background: var(--bg); }
+html[data-design="topo"] .phone img,
+html[data-design="topo"] .gp-phones img { border-radius: 2px; border-color: var(--bg); background: var(--bg); }
+html[data-design="topo"] .browser-bar { background: var(--surface); color: var(--ink); font-family: var(--f-body); }
+html[data-design="topo"] .browser-bar i { background: var(--line); }
+html[data-design="topo"] .browser-bar span { background: var(--bg); }
+
+/* Flunkerdrache: Legendenton */
+html[data-design="topo"] .tavern { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--contour); color: var(--ink); }
+html[data-design="topo"] .tavern h3 { font-size: clamp(48px, 6.6vw, 84px); color: var(--forest); text-shadow: none; }
+html[data-design="topo"] .tavern h4 { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: 24px; color: var(--ink); }
+html[data-design="topo"] .tavern p,
+html[data-design="topo"] .tv-list { color: var(--ink); }
+html[data-design="topo"] .tv-kick { color: var(--accent-2); }
+html[data-design="topo"] .tv-list li::marker { color: var(--accent-2); }
+html[data-design="topo"] .tv-chips > span { background: var(--bg); border: 1px solid var(--ink); border-radius: var(--radius); color: var(--ink); }
+html[data-design="topo"] .tv-cover { border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--forest); background: var(--bg); }
+html[data-design="topo"] .tv-play { background: var(--accent); color: #fff; border: 0; border-radius: var(--radius); box-shadow: none; font-family: var(--f-label); font-size: 17px; letter-spacing: .08em; text-transform: uppercase; }
+html[data-design="topo"] .tv-play:hover { background: var(--accent-2); color: #fff; transform: none; box-shadow: none; }
+html[data-design="topo"] .tv-renders-cap { color: var(--muted) !important; }
+
+/* Praxisprojekte */
+html[data-design="topo"] h4.subhead { font-family: var(--f-display); font-weight: 700; font-size: 32px; text-transform: uppercase; letter-spacing: .02em; color: var(--forest); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }
+html[data-design="topo"] .card p { color: var(--ink); }
+
+/* Werdegang: der markierte Weg */
+html[data-design="topo"] .timeline { border-left: 3px dashed var(--accent-2); }
+html[data-design="topo"] .timeline > li::before { width: 14px; height: 14px; left: -9px; border-radius: 2px; border: 1.5px solid var(--ink); background: var(--trail); box-shadow: none; }
+html[data-design="topo"] .timeline > li.now::before { width: 18px; height: 18px; left: -11px; background: var(--accent-2); border-color: var(--ink); box-shadow: 0 0 0 4px var(--bg); }
+html[data-design="topo"] .when { color: var(--accent-2); }
+html[data-design="topo"] .timeline h3 { font-size: 30px; color: var(--forest); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }
+html[data-design="topo"] .timeline > li > p,
+html[data-design="topo"] .steps li { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+html[data-design="topo"] .steps li::before { color: var(--accent-2); }
+html[data-design="topo"] .auto .kicker { color: var(--accent-2); }
+html[data-design="topo"] .flow { color: var(--accent); }
+html[data-design="topo"] .before-after > div { background: var(--surface); border-radius: var(--radius); }
+html[data-design="topo"] .before-after h5 { font-family: var(--f-label); font-size: 17px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-2); }
+html[data-design="topo"] .before-after > div + div h5 { color: var(--accent); }
+html[data-design="topo"] .extra h4 { color: var(--accent-2); }
+html[data-design="topo"] .extra li { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+
+/* ASCII-Szenen als Reliefbild: Helligkeit → Waldgrün, Höhenbraun, Papier */
+html[data-design="topo"] .stage { background: var(--forest); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: none; }
+html[data-design="topo"] .gp-sky canvas { filter: url(#fx-topo); }
+html[data-design="topo"] .stage canvas { filter: url(#fx-topo-bright); }
+html[data-design="topo"] .stage-cap { font-family: var(--f-label); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+
+/* Kontakt und Fuß */
+html[data-design="topo"] .contact-box p { font-size: clamp(20px, 2vw, 24px); color: var(--ink); }
+html[data-design="topo"] .contact-link { border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--bg); color: var(--ink); font-family: var(--f-body); }
+html[data-design="topo"] .contact-link .k { color: var(--accent-2); }
+html[data-design="topo"] .contact-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: none; box-shadow: none; }
+html[data-design="topo"] .contact-link:hover .k { color: #fff; }
+html[data-design="topo"] .copy-btn { border: 1.5px solid var(--ink); border-radius: var(--radius); color: var(--ink); background: var(--bg); }
+html[data-design="topo"] footer { border-top: 2px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--f-label); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Höhenprofil unten: zeigt, wie weit man gelesen hat (aus js/topo.js) */
+.topo-profile { display: none; }
+html[data-design="topo"] .topo-profile {
+  display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 40px; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 92%, transparent); border-top: 1.5px solid var(--ink);
+}
+.topo-profile svg { display: block; width: 100%; height: 100%; }
+.topo-profile .tp-area { fill: color-mix(in srgb, var(--contour) 28%, transparent); }
+.topo-profile .tp-line { fill: none; stroke: var(--contour); stroke-width: 1.5; }
+.topo-profile .tp-done { clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0); }
+.topo-profile .tp-done .tp-area { fill: color-mix(in srgb, var(--accent) 45%, transparent); }
+.topo-profile .tp-done .tp-line { stroke: var(--accent-2); stroke-width: 2.5; }
+.topo-profile .tp-alt {
+  position: absolute; right: 12px; top: 50%; translate: 0 -50%; padding: 1px 8px;
+  font: 600 15px var(--f-label); letter-spacing: .08em; color: var(--ink); background: var(--bg); border: 1px solid var(--ink); border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  html[data-design="topo"] .logo { font-size: 19px; }
+  html[data-design="topo"] .hero .wrap > div:first-child::before { font-size: 12px; letter-spacing: .08em; }
+}

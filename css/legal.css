@@ -1,0 +1,15 @@
+/* legal.css – Impressum und Datenschutz: schlichte Textseiten, nutzen die Farben und Schriften des gewählten Designs. */
+.legal { max-width: 72ch; margin: 0 auto; padding: 48px 20px 80px; }
+.legal-back { display: inline-block; margin-bottom: 32px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.legal-back:hover { text-decoration: underline; }
+/* "html" vorn, damit die großen Überschriften-Regeln der Designs (z. B. Magazin) hier nicht greifen */
+html .legal h1 { font-family: var(--f-display); font-size: clamp(36px, 6vw, 56px); line-height: 1; letter-spacing: -.02em; margin: 0 0 28px; }
+html .legal h2 { font-family: var(--f-display); font-size: 22px; line-height: 1.2; letter-spacing: 0; margin: 36px 0 8px; }
+.legal p, .legal li { line-height: 1.6; }
+.legal ul { padding-left: 20px; }
+.legal a { color: var(--accent); }
+.legal address { font-style: normal; line-height: 1.6; }
+.legal .todo { background: #ffe066; color: #000; padding: 0 4px; border-radius: 3px; }
+.legal .stand { margin-top: 40px; font-size: 14px; color: var(--muted); }
+/* Das Kartendesign braucht hier kein Polster für das Höhenprofil */
+html[data-design="topo"] body { padding-bottom: 0; }

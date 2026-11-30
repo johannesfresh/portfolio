@@ -1,0 +1,11 @@
+# Nie hochladen: private Originale und Arbeitsmaterial
+_archiv/
+.taste-skill/
+.claude/
+
+# System- und Editor-Dateien
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+.vscode/

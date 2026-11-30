@@ -1,0 +1,178 @@
+/* swiss.css – Design "Swiss Style": Weiß, Schwarz, ein Rot. Eine Groteskschrift, strenges Raster,
+   große Überschriften, echte Fotos ohne Effekt. Greift nur bei <html data-design="swiss">. */
+html:root[data-design="swiss"] {
+  --bg: #ffffff;
+  --surface: #f1f1ef;     /* eine Tonstufe für Flächen */
+  --ink: #111111;
+  --muted: #444444;
+  --line: #111111;
+  --accent: #e3000f;      /* Signalrot */
+  --accent-2: #e3000f;
+  --screen: #ffffff;
+  --f-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: var(--f-body);
+  --radius: 0;
+  color-scheme: light;
+}
+
+/* Terminal- und Riso-Anteile aus */
+html[data-design="swiss"] .t-term,
+html[data-design="swiss"] .prompt,
+html[data-design="swiss"] .cursor,
+html[data-design="swiss"] .sec-head .cmt,
+html[data-design="swiss"] .portrait-meta,
+html[data-design="swiss"] .ascii-toggle,
+html[data-design="swiss"] nav.links a::before { display: none; }
+html[data-design="swiss"] .logo .t-name,
+html[data-design="swiss"] .t-swiss { display: inline; }
+html[data-design="swiss"] body { font-size: 17px; }
+
+/* Kopf */
+html[data-design="swiss"] header.top { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 2px solid var(--ink); }
+html[data-design="swiss"] .logo { font-family: var(--f-display); font-size: 17px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+html[data-design="swiss"] .logo b { color: var(--ink); font-weight: 700; }
+html[data-design="swiss"] nav.links { font-size: 15px; font-weight: 500; gap: 26px; }
+html[data-design="swiss"] nav.links a { color: var(--ink); }
+html[data-design="swiss"] nav.links a:hover { color: var(--accent); }
+html[data-design="swiss"] .lang,
+html[data-design="swiss"] .switch { border: 2px solid var(--ink); border-radius: 0; font-weight: 600; }
+html[data-design="swiss"] .switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* Typografie: groß, eng, linksbündig, schwarz */
+html[data-design="swiss"] h1 { font-weight: 800; letter-spacing: -.055em; line-height: .86; font-size: clamp(56px, 10vw, 136px); }
+html[data-design="swiss"] h2 { font-weight: 800; letter-spacing: -.045em; font-size: clamp(40px, 6vw, 76px); }
+html[data-design="swiss"] h3 { font-weight: 700; letter-spacing: -.025em; }
+html[data-design="swiss"] .hero .lead { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; font-weight: 500; letter-spacing: -.01em; }
+html[data-design="swiss"] .hero .lead em { color: var(--ink); font-weight: 700; }
+html[data-design="swiss"] .hero .seeking { border-left: 6px solid var(--accent); padding-left: 14px; font-weight: 500; }
+html[data-design="swiss"] section.block { border-top: 2px solid var(--ink); padding-block: 96px; }
+html[data-design="swiss"] .sec-head { margin-bottom: 48px; }
+html[data-design="swiss"] .kicker,
+html[data-design="swiss"] h4.subhead,
+html[data-design="swiss"] .extra h4,
+html[data-design="swiss"] .gp-kick,
+html[data-design="swiss"] .tv-kick { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+html[data-design="swiss"] h4.subhead { color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -.02em; border-top: 2px solid var(--ink); padding-top: 14px; margin-top: 72px; }
+html[data-design="swiss"] .kicker { color: var(--accent); }
+
+/* Knöpfe: rechteckig, flach */
+html[data-design="swiss"] .btn { border-radius: 0; border: 2px solid var(--ink); background: var(--ink); color: #fff; font-size: 15px; }
+html[data-design="swiss"] .btn.ghost { background: transparent; color: var(--ink); }
+html[data-design="swiss"] .btn:hover,
+html[data-design="swiss"] .btn.ghost:hover { box-shadow: none; transform: none; background: var(--accent); border-color: var(--accent); color: #fff; }
+html[data-design="swiss"] .facts { font-size: 14px; gap: 4px 0; }
+html[data-design="swiss"] .facts span { border: 0; border-radius: 0; padding: 0; background: none; color: var(--ink); }
+html[data-design="swiss"] .facts > span:not(:last-child)::after { content: "/"; color: var(--accent); margin: 0 10px; }
+html[data-design="swiss"] .chips { gap: 2px 0; }
+html[data-design="swiss"] .chips li { border: 0; border-radius: 0; padding: 0; background: none; font-size: 15px; }
+html[data-design="swiss"] .chips li:not(:last-child)::after { content: ","; margin-right: 6px; }
+
+/* Bilder: das echte Foto, ohne Effekt */
+html[data-design="swiss"] .ascii-frame > canvas { display: none !important; }
+html[data-design="swiss"] .ascii-frame { background: var(--surface); }
+html[data-design="swiss"] .portrait { border-radius: 0; box-shadow: none; cursor: default; background: #e9e9e6; }
+
+/* Über mich */
+html[data-design="swiss"] .about-text p:first-child { font-weight: 700; letter-spacing: -.025em; }
+html[data-design="swiss"] .profile { background: var(--bg); color: var(--ink); border-radius: 0; box-shadow: none; border-top: 6px solid var(--accent); font-family: var(--f-body); font-size: 15px; }
+html[data-design="swiss"] .profile-bar { display: none; }
+html[data-design="swiss"] .profile dl { padding: 16px 0 0; gap: 8px 18px; }
+html[data-design="swiss"] .profile dt { color: var(--muted); }
+html[data-design="swiss"] .profile dt::after { content: ""; }
+html[data-design="swiss"] .profile dd { color: var(--ink); font-weight: 500; }
+html[data-design="swiss"] .profile dd b { color: var(--accent); }
+html[data-design="swiss"] .pillar,
+html[data-design="swiss"] .card { border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; padding: 18px 0 0; }
+html[data-design="swiss"] .pillars,
+html[data-design="swiss"] .grid2 { gap: 32px; }
+html[data-design="swiss"] .pillar:hover,
+html[data-design="swiss"] .card:hover { transform: none; border-color: var(--accent); }
+html[data-design="swiss"] .pillar .no { color: var(--accent); font-weight: 700; font-size: 14px; }
+html[data-design="swiss"] .pillar h3 { font-size: 28px; }
+html[data-design="swiss"] .pillar p,
+html[data-design="swiss"] .card p { color: var(--ink); }
+html[data-design="swiss"] .card pre { color: var(--accent); }
+html[data-design="swiss"] .card h4 { font-size: 24px; letter-spacing: -.02em; }
+
+/* GipfelPfad: helle Fläche, schwarze Schrift */
+html[data-design="swiss"] .gp { background: var(--surface); border: 0; border-radius: 0; box-shadow: none; color: var(--ink); }
+html[data-design="swiss"] .gp h3,
+html[data-design="swiss"] .gp-web h4 { color: var(--ink); }
+html[data-design="swiss"] .gp-kick,
+html[data-design="swiss"] .gp p,
+html[data-design="swiss"] .gp-list,
+html[data-design="swiss"] .gp-web-sub,
+html[data-design="swiss"] .gp-logo figcaption,
+html[data-design="swiss"] .gp-shots figcaption { color: var(--ink); }
+html[data-design="swiss"] .gp-claim { color: var(--accent); }
+html[data-design="swiss"] .gp-list li::marker { color: var(--accent); }
+html[data-design="swiss"] .status::before { background: var(--accent); box-shadow: none; }
+html[data-design="swiss"] .gp-sky { border-bottom: 0; }
+html[data-design="swiss"] .gp-logo > .ascii-frame { box-shadow: none; }
+html[data-design="swiss"] .browser,
+html[data-design="swiss"] .phone { border: 2px solid var(--ink); border-radius: 0; background: var(--bg); box-shadow: none; }
+html[data-design="swiss"] .phone img { border-radius: 0; }
+html[data-design="swiss"] .browser-bar { background: var(--ink); color: #fff; }
+html[data-design="swiss"] .browser-bar i { background: #fff; border-radius: 0; }
+html[data-design="swiss"] .browser-bar span { background: transparent; }
+html[data-design="swiss"] .gp-shots img { border: 0; border-radius: 0; }
+html[data-design="swiss"] .gp-phones img { border: 2px solid var(--ink); border-radius: 0; background: var(--bg); }
+html[data-design="swiss"] .gp-phones figcaption,
+html[data-design="swiss"] .gp-video figcaption { color: var(--ink); font-size: 14px; }
+html[data-design="swiss"] .gp-video video { border-radius: 0; }
+html[data-design="swiss"] .tv-renders img { border-radius: 0; }
+html[data-design="swiss"] .tv-renders-cap { color: #fff !important; }
+
+/* Flunkerdrache: rote Fläche, weiße Schrift */
+html[data-design="swiss"] .tavern { background: var(--accent); border: 0; border-radius: 0; box-shadow: none; color: #fff; }
+html[data-design="swiss"] .tavern h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: -.045em; color: #fff; text-shadow: none; }
+html[data-design="swiss"] .tavern h4 { font-family: var(--f-display); color: #fff; }
+html[data-design="swiss"] .tavern p,
+html[data-design="swiss"] .tv-list,
+html[data-design="swiss"] .tv-kick { color: #fff; }
+html[data-design="swiss"] .tv-list li::marker { color: #fff; }
+html[data-design="swiss"] .tv-chips span span { border: 0; }
+html[data-design="swiss"] .tv-chips > span { background: transparent; border: 2px solid #fff; border-radius: 0; color: #fff; }
+html[data-design="swiss"] .tv-cover { border: 0; border-radius: 0; box-shadow: none; transform: none; }
+html[data-design="swiss"] .tv-play { background: #fff; color: var(--ink); border: 0; border-radius: 0; box-shadow: none; }
+html[data-design="swiss"] .tv-play:hover { background: var(--ink); color: #fff; box-shadow: none; transform: none; }
+html[data-design="swiss"] .tv-cards img { border-radius: 2px; box-shadow: none; }
+
+/* Werdegang */
+html[data-design="swiss"] .timeline { border-left: 2px solid var(--ink); }
+html[data-design="swiss"] .timeline > li::before { border-radius: 0; border-color: var(--ink); background: var(--bg); }
+html[data-design="swiss"] .timeline > li.now::before { background: var(--accent); border-color: var(--accent); box-shadow: none; }
+html[data-design="swiss"] .auto { border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; padding: 14px 0 0; }
+html[data-design="swiss"] .auto .kicker { color: var(--accent); }
+html[data-design="swiss"] .before-after > div { background: var(--surface); border-radius: 0; }
+html[data-design="swiss"] .before-after h5,
+html[data-design="swiss"] .before-after > div + div h5 { color: var(--ink); }
+html[data-design="swiss"] .flow { color: var(--ink); }
+html[data-design="swiss"] .steps li::before { color: var(--accent); font-family: var(--f-body); }
+html[data-design="swiss"] .extra li { border-left: 2px solid var(--ink); }
+html[data-design="swiss"] .extra h4 { color: var(--accent); }
+html[data-design="swiss"] .extra li b,
+html[data-design="swiss"] .when { color: var(--muted); font-weight: 600; font-size: 14px; }
+
+/* ASCII-Szenen als schwarze Tafel: Zeichen weiß, im Strauß und in der Werbeszene mit Signalrot für die Mitteltöne */
+html[data-design="swiss"] .stage,
+html[data-design="swiss"] .gp-sky { background: #000; box-shadow: none; border-radius: 0; }
+html[data-design="swiss"] .gp-sky canvas,
+html[data-design="swiss"] .stage canvas { filter: url(#fx-swiss); }
+html[data-design="swiss"] .bouquet .stage canvas { filter: url(#fx-swiss-red); }
+html[data-design="swiss"] .side-col .stage canvas { filter: url(#fx-swiss-red-lo); }
+html[data-design="swiss"] .gp-sky .cap { color: #fff; }
+html[data-design="swiss"] .stage-cap { color: var(--muted); font-size: 13px; text-align: left; }
+
+/* Kontakt und Fuß */
+html[data-design="swiss"] .contact-box p { color: var(--ink); font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+html[data-design="swiss"] .contact-link { border: 2px solid var(--ink); border-radius: 0; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; }
+html[data-design="swiss"] .contact-link:hover { background: var(--accent); border-color: var(--accent); transform: none; }
+html[data-design="swiss"] .contact-link .k { color: #fff; opacity: .7; }
+html[data-design="swiss"] .copy-btn { border: 2px solid var(--ink); border-radius: 0; color: var(--ink); font-size: 14px; }
+html[data-design="swiss"] footer { border-top: 2px solid var(--ink); color: var(--ink); font-size: 14px; }
+
+@media (max-width: 420px) {
+  html[data-design="swiss"] .logo { font-size: 15px; }
+}
