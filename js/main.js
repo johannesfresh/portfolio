@@ -124,15 +124,10 @@
   const small = window.matchMedia('(max-width: 560px)').matches;
 
   function startAscii() {
-    // Porträt: 3D-Punktwolke (js/portrait3d.js); fehlt die Datei, bleibt der ASCII-Halbton von früher
-    if (window.Portrait3D) {
-      window.Portrait3D.create({ wrap: $('me-wrap'), img: $('me-img'), canvas: $('me-canvas'), button: $('me-toggle'), accent: [143, 163, 255] });
-    } else {
-      AsciiImage({
-        wrap: $('me-wrap'), img: $('me-img'), canvas: $('me-canvas'), button: $('me-toggle'), key: 'me',
-        mode: 'none', lens: true, cell: small ? 3.6 : 4.2, sample: { halftone: true, gamma: 0.85, posY: 0.35, detail: 0.7, lift: 0.25, floor: 0.08, sat: 0.35 }, accent: [143, 163, 255]
-      });
-    }
+    AsciiImage({
+      wrap: $('me-wrap'), img: $('me-img'), canvas: $('me-canvas'), button: $('me-toggle'), key: 'me',
+      mode: 'none', lens: true, cell: small ? 3.6 : 4.2, sample: { halftone: true, gamma: 0.85, posY: 0.35, detail: 0.7, lift: 0.25, floor: 0.08, sat: 0.35 }, accent: [143, 163, 255]
+    });
     AsciiImage({
       wrap: $('logo-wrap'), img: $('logo-img'), canvas: $('logo-canvas'), button: $('logo-toggle'), key: 'logo',
       mode: 'none', lens: true, cell: small ? 3.2 : 3.4, accent: [127, 207, 155], sample: { edge: 0.5, gamma: 1, sat: 0.3 }, bg: [10, 26, 17]
