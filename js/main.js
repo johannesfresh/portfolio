@@ -31,8 +31,11 @@
   }
   let lang = 'de';
   try {
+    // ?lang=en im Link (z. B. über /en/) hat Vorrang vor der gespeicherten Wahl
+    const q = new URLSearchParams(location.search).get('lang');
     const saved = localStorage.getItem('jf-lang');
-    if (saved === 'de' || saved === 'en') lang = saved;
+    if (q === 'de' || q === 'en') lang = q;
+    else if (saved === 'de' || saved === 'en') lang = saved;
     else if (!(navigator.language || 'de').toLowerCase().startsWith('de')) lang = 'en';
   } catch (e) { /* privater Modus */ }
   setLang(lang);
